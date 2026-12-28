@@ -1,0 +1,208 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+		A00000000000000000000001 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Potok.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A00000000000000000000002 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PotokTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A00000000000000000000003 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A00000000000000000000004 = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Potok.entitlements; sourceTree = "<group>"; };
+		A00000000000000000000005 = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = "scripts/build-deps.sh"; sourceTree = "<group>"; };
+		A00000000000000000000006 = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		A00000000000000000000010 = {isa = PBXFileSystemSynchronizedRootGroup; path = Potok; sourceTree = "<group>"; };
+		A00000000000000000000011 = {isa = PBXFileSystemSynchronizedRootGroup; path = PotokTests; sourceTree = "<group>"; };
+		A00000000000000000000020 = {isa = PBXGroup; children = (A00000000000000000000010, A00000000000000000000011, A00000000000000000000021, A00000000000000000000005, A00000000000000000000006, A00000000000000000000022); sourceTree = "<group>"; };
+		A00000000000000000000021 = {isa = PBXGroup; children = (A00000000000000000000003, A00000000000000000000004); path = Config; sourceTree = "<group>"; };
+		A00000000000000000000022 = {isa = PBXGroup; children = (A00000000000000000000001, A00000000000000000000002); name = Products; sourceTree = "<group>"; };
+		A00000000000000000000030 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A00000000000000000000031 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A00000000000000000000032 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A00000000000000000000033 = {isa = PBXShellScriptBuildPhase; alwaysOutOfDate = 1; buildActionMask = 2147483647; files = (); inputPaths = (); name = "Build torrent engine if missing"; outputPaths = (); runOnlyForDeploymentPostprocessing = 0; shellPath = /bin/bash; shellScript = "[ -f \"$SRCROOT/Vendor/dist/lib/libtorrent-rasterbar.a\" ] || env -i HOME=\"$HOME\" PATH=/usr/bin:/bin:/usr/sbin:/sbin \"$SRCROOT/scripts/build-deps.sh\"\n"; };
+		A00000000000000000000040 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A00000000000000000000041 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A00000000000000000000042 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A00000000000000000000050 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A00000000000000000000081;
+			buildPhases = (A00000000000000000000033, A00000000000000000000030, A00000000000000000000031, A00000000000000000000032);
+			buildRules = ();
+			dependencies = ();
+			fileSystemSynchronizedGroups = (A00000000000000000000010);
+			name = Potok;
+			productName = Potok;
+			productReference = A00000000000000000000001;
+			productType = "com.apple.product-type.application";
+		};
+		A00000000000000000000051 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A00000000000000000000082;
+			buildPhases = (A00000000000000000000040, A00000000000000000000041, A00000000000000000000042);
+			buildRules = ();
+			dependencies = (A00000000000000000000060);
+			fileSystemSynchronizedGroups = (A00000000000000000000011);
+			name = PotokTests;
+			productName = PotokTests;
+			productReference = A00000000000000000000002;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A00000000000000000000060 = {isa = PBXTargetDependency; target = A00000000000000000000050; targetProxy = A00000000000000000000061; };
+		A00000000000000000000061 = {isa = PBXContainerItemProxy; containerPortal = A00000000000000000000070; proxyType = 1; remoteGlobalIDString = A00000000000000000000050; remoteInfo = Potok; };
+		A00000000000000000000070 = {
+			isa = PBXProject;
+			attributes = {BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 2630; LastUpgradeCheck = 2630; TargetAttributes = {A00000000000000000000051 = {TestTargetID = A00000000000000000000050; }; }; };
+			buildConfigurationList = A00000000000000000000080;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base);
+			mainGroup = A00000000000000000000020;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A00000000000000000000022;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (A00000000000000000000050, A00000000000000000000051);
+		};
+		A00000000000000000000080 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (A00000000000000000000090, A00000000000000000000091);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A00000000000000000000081 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (A00000000000000000000092, A00000000000000000000093);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A00000000000000000000082 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (A00000000000000000000094, A00000000000000000000095);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A00000000000000000000090 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = NO;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				SDKROOT = macosx;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A00000000000000000000091 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = NO;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				SDKROOT = macosx;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GCC_OPTIMIZATION_LEVEL = 3;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		A00000000000000000000092 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = Potok;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/Potok.entitlements;
+				GCC_PREPROCESSOR_DEFINITIONS = ("$(inherited)", "BOOST_ASIO_HAS_STD_CHRONO", "BOOST_ASIO_NO_DEPRECATED", "BOOST_EXCEPTION_DISABLE", "BOOST_JSON_HEADER_ONLY", "BOOST_SYSTEM_USE_UTF8", "OPENSSL_NO_DTLS1", "OPENSSL_NO_SSL2", "OPENSSL_NO_SSL3", "OPENSSL_NO_TLS1", "OPENSSL_NO_TLS1_1", "TORRENT_ABI_VERSION=100", "TORRENT_SSL_PEERS", "TORRENT_USE_LIBCRYPTO", "TORRENT_USE_OPENSSL");
+				INFOPLIST_FILE = Config/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Potok;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/Vendor/dist/lib";
+				OTHER_LDFLAGS = ("-ltorrent-rasterbar", "-ldatachannel-static", "-ljuice-static", "-lusrsctp", "-lboost_charconv", "-lssl", "-lcrypto", "-framework", SystemConfiguration, "-framework", CoreFoundation, "-framework", Security);
+				PRODUCT_BUNDLE_IDENTIFIER = com.pavelsturov.Potok;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OBJC_BRIDGING_HEADER = "Potok/Bridge/Potok-Bridging-Header.h";
+				SYSTEM_HEADER_SEARCH_PATHS = "$(SRCROOT)/Vendor/dist/include";
+			};
+			name = Debug;
+		};
+		A00000000000000000000093 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = Potok;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/Potok.entitlements;
+				GCC_PREPROCESSOR_DEFINITIONS = ("$(inherited)", "BOOST_ASIO_HAS_STD_CHRONO", "BOOST_ASIO_NO_DEPRECATED", "BOOST_EXCEPTION_DISABLE", "BOOST_JSON_HEADER_ONLY", "BOOST_SYSTEM_USE_UTF8", "OPENSSL_NO_DTLS1", "OPENSSL_NO_SSL2", "OPENSSL_NO_SSL3", "OPENSSL_NO_TLS1", "OPENSSL_NO_TLS1_1", "TORRENT_ABI_VERSION=100", "TORRENT_SSL_PEERS", "TORRENT_USE_LIBCRYPTO", "TORRENT_USE_OPENSSL");
+				INFOPLIST_FILE = Config/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Potok;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/Vendor/dist/lib";
+				OTHER_LDFLAGS = ("-ltorrent-rasterbar", "-ldatachannel-static", "-ljuice-static", "-lusrsctp", "-lboost_charconv", "-lssl", "-lcrypto", "-framework", SystemConfiguration, "-framework", CoreFoundation, "-framework", Security);
+				PRODUCT_BUNDLE_IDENTIFIER = com.pavelsturov.Potok;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OBJC_BRIDGING_HEADER = "Potok/Bridge/Potok-Bridging-Header.h";
+				SYSTEM_HEADER_SEARCH_PATHS = "$(SRCROOT)/Vendor/dist/include";
+			};
+			name = Release;
+		};
+		A00000000000000000000094 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.pavelsturov.PotokTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OBJC_BRIDGING_HEADER = "Potok/Bridge/Potok-Bridging-Header.h";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Potok.app/Contents/MacOS/Potok";
+			};
+			name = Debug;
+		};
+		A00000000000000000000095 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.pavelsturov.PotokTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OBJC_BRIDGING_HEADER = "Potok/Bridge/Potok-Bridging-Header.h";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Potok.app/Contents/MacOS/Potok";
+			};
+			name = Release;
+		};
+	};
+	rootObject = A00000000000000000000070;
+}
