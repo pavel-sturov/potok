@@ -89,6 +89,10 @@ struct AppCommands: Commands {
                 store.isEnteringLink = true
             }.keyboardShortcut("l")
         }
+        CommandGroup(replacing: .help) {
+            SwiftUI.Link(AppLanguage.shared.string("Potok Support"), destination: URL(string: "https://github.com/pavel-sturov/potok/blob/main/SUPPORT.md")!)
+            SwiftUI.Link(AppLanguage.shared.string("Privacy Policy"), destination: URL(string: "https://github.com/pavel-sturov/potok/blob/main/PRIVACY.md")!)
+        }
         CommandGroup(after: .sidebar) {
             Toggle(AppLanguage.shared.string("Show Details"), systemImage: "sidebar.right", isOn: $showInspector).keyboardShortcut("i", modifiers: [.command, .option])
             Divider()

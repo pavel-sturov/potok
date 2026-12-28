@@ -132,6 +132,8 @@ struct AddSheet: View {
                 Toggle("Download in order", isOn: $sequential).help("Lets you watch or listen before the download ends.")
             }
             .toggleStyle(.checkbox)
+            Text("Peers can see your IP address. Only transfer files you have permission to share.")
+                .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             HStack {
                 Spacer()
                 Button("Cancel", role: .cancel) { dismiss() }.keyboardShortcut(.cancelAction)

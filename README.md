@@ -65,6 +65,8 @@ Look for `Potok.dmg: OK`. This checks that your file matches the release. You ca
 
 ## Privacy and file access
 
+[Privacy policy](PRIVACY.md) · [Support and troubleshooting](SUPPORT.md)
+
 Potok runs in the macOS App Sandbox. It can write to Downloads and folders you choose. It stores transfer state on your Mac so downloads can resume after a restart.
 
 BitTorrent connects you directly to other people. Peers and trackers can see your IP address. Potok can discover peers on your local network and request port forwarding from your router. Both options are in **Settings → Network**.

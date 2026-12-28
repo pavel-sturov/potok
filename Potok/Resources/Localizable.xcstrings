@@ -6547,6 +6547,34 @@
         }
       }
     },
+    "Peers can see your IP address. Only transfer files you have permission to share.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peers können deine IP-Adresse sehen. Übertrage nur Dateien, die du weitergeben darfst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los pares pueden ver tu dirección IP. Transfiere solo archivos que tengas permiso para compartir."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пиры видят ваш IP-адрес. Передавайте только те файлы, которыми вы вправе делиться."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他节点可以看到你的 IP 地址。请只传输你有权分享的文件。"
+          }
+        }
+      }
+    },
     "Peers do not answer": {
       "localizations": {
         "de": {
@@ -6718,6 +6746,34 @@
     "Potok": {
       "shouldTranslate": false
     },
+    "Potok Support": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Potok-Support"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soporte de Potok"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поддержка Potok"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Potok 支持"
+          }
+        }
+      }
+    },
     "Potok runs %lld downloads at a time. This one starts when a slot frees up.": {
       "localizations": {
         "de": {
@@ -6842,6 +6898,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "隐私"
+          }
+        }
+      }
+    },
+    "Privacy Policy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datenschutzerklärung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Política de privacidad"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Политика конфиденциальности"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐私政策"
           }
         }
       }
