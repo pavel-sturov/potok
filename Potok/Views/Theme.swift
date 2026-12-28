@@ -24,8 +24,8 @@ extension UTType {
 }
 
 extension LibraryFilter {
-    var title: LocalizedStringKey {
-        switch self {
+    var title: String {
+        let resource: LocalizedStringResource = switch self {
         case .all: "All"
         case .downloading: "Downloading"
         case .seeding: "Seeding"
@@ -33,6 +33,7 @@ extension LibraryFilter {
         case .paused: "Paused"
         case .problems: "Problems"
         }
+        return AppLanguage.shared.string(resource)
     }
     var symbol: String {
         switch self {

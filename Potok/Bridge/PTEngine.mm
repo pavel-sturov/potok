@@ -257,6 +257,9 @@ struct Entry {
     bool preview = false;
     bool priv = false;
     int pieceLength = 0;
+    bool restoredPieces = false;
+    bool needsRecheck = false;
+    std::string storageError;
 };
 
 auto constexpr statusFlags = lt::torrent_handle::query_pieces | lt::torrent_handle::query_name
@@ -371,7 +374,8 @@ static std::vector<lt::download_priority_t> priorityVector(NSArray<NSNumber *> *
             auto p = lt::read_resume_data({static_cast<char const *>(data.bytes), (long)data.length}, ec);
             if (ec) { NSLog(@"engine: unreadable resume file %@", url.lastPathComponent); continue; }
             p.flags |= lt::torrent_flags::update_subscribe;
-            p.flags &= ~lt::torrent_flags::need_save_resume;
+            // Upload-only is a transient disk error state, not a user preference.
+            p.flags &= ~(lt::torrent_flags::need_save_resume | lt::torrent_flags::upload_mode);
             [self insert:std::move(p) preview:false error:nil];
         }
         self->_ses->post_torrent_updates(statusFlags);
@@ -437,7 +441,7 @@ static std::vector<lt::download_priority_t> priorityVector(NSArray<NSNumber *> *
 }
 
 - (void)save:(Entry &)e always:(bool)always {
-    if (!e.handle.is_valid()) return;
+    if (!e.handle.is_valid() || e.needsRecheck) return;
     auto flags = lt::torrent_handle::save_info_dict;
     if (!always) flags |= lt::torrent_handle::only_if_modified;
     e.handle.save_resume_data(flags);
@@ -484,7 +488,8 @@ static std::vector<lt::download_priority_t> priorityVector(NSArray<NSNumber *> *
     } else if (auto *r = lt::alert_cast<lt::save_resume_data_alert>(a)) {
         --_pendingSaves;
         std::string const key = keyOf(r->handle);
-        if (key.empty()) return;
+        auto it = _entries.find(key);
+        if (it == _entries.end() || it->second.needsRecheck) return;
         auto buf = lt::write_resume_data_buf(r->params);
         [[NSData dataWithBytes:buf.data() length:buf.size()] writeToURL:[self resumeURL:key] atomically:YES];
     } else if (lt::alert_cast<lt::save_resume_data_failed_alert>(a)) {
@@ -496,8 +501,6 @@ static std::vector<lt::download_priority_t> priorityVector(NSArray<NSNumber *> *
         [self learn:it->second];
         if (!it->second.preview) [self save:it->second always:true];
         _ses->post_torrent_updates(statusFlags);
-        NSString *k = str(key);
-        [self notify:^(id<PTEngineDelegate> d) { [d engineDidReceiveMetadata:k]; }];
     } else if (auto *f = lt::alert_cast<lt::torrent_finished_alert>(a)) {
         std::string const key = keyOf(f->handle);
         auto it = _entries.find(key);
@@ -506,10 +509,24 @@ static std::vector<lt::download_priority_t> priorityVector(NSArray<NSNumber *> *
         _ses->post_torrent_updates(statusFlags);
         NSString *k = str(key);
         [self notify:^(id<PTEngineDelegate> d) { [d engineDidFinish:k]; }];
-    } else if (auto *e = lt::alert_cast<lt::torrent_error_alert>(a)) {
-        fail(e->handle, e->error.message());
-    } else if (auto *e = lt::alert_cast<lt::file_error_alert>(a)) {
-        fail(e->handle, std::string(e->filename()) + ": " + e->error.message());
+    } else if (auto *r = lt::alert_cast<lt::fastresume_rejected_alert>(a)) {
+        auto it = _entries.find(keyOf(r->handle));
+        if (it == _entries.end() || !it->second.restoredPieces || !r->error) return;
+        // A disconnected drive must not turn a good resume file into an empty one.
+        auto &e = it->second;
+        e.needsRecheck = true;
+        e.storageError = r->error.message();
+        e.handle.unset_flags(lt::torrent_flags::auto_managed);
+        e.handle.pause();
+        _ses->post_torrent_updates(statusFlags);
+    } else if (auto *f = lt::alert_cast<lt::file_error_alert>(a)) {
+        auto it = _entries.find(keyOf(f->handle));
+        if (it == _entries.end()) return;
+        // A failed write can leave libtorrent in upload-only mode with no st.errc.
+        it->second.storageError = f->error.message();
+        _ses->post_torrent_updates(statusFlags);
+    } else if (lt::alert_cast<lt::torrent_error_alert>(a)) {
+        _ses->post_torrent_updates(statusFlags);
     } else if (auto *e = lt::alert_cast<lt::storage_moved_failed_alert>(a)) {
         fail(e->handle, e->error.message());
     } else if (auto *mv = lt::alert_cast<lt::storage_moved_alert>(a)) {
@@ -552,7 +569,10 @@ static std::vector<lt::download_priority_t> priorityVector(NSArray<NSNumber *> *
     s.key = str(key);
     s.name = str(st.name);
     s.savePath = str(st.save_path);
-    if (st.errc) s.errorMessage = str(st.errc.message());
+    if (e.needsRecheck) s.errorMessage = str(e.storageError);
+    else if (st.errc) s.errorMessage = str(st.errc.message());
+    else if (bool(st.flags & lt::torrent_flags::upload_mode) && !e.storageError.empty())
+        s.errorMessage = str(e.storageError);
     switch (st.state) {
         case lt::torrent_status::checking_files: s.state = PTStateChecking; break;
         case lt::torrent_status::downloading_metadata: s.state = PTStateMetadata; break;
@@ -667,12 +687,14 @@ static std::vector<lt::download_priority_t> priorityVector(NSArray<NSNumber *> *
     if (!p.info_hashes.has_v1() && !p.info_hashes.has_v2() && p.ti) p.info_hashes = p.ti->info_hashes();
     std::string const key = hashKey(p.info_hashes);
     lt::error_code ec;
+    bool const restoredPieces = !p.have_pieces.empty() && !p.have_pieces.none_set();
     auto h = _ses->add_torrent(std::move(p), ec);
     if (ec) {
         if (error) *error = makeError(PTErrorRejected, str(ec.message()));
         return nil;
     }
     Entry e{h, preview};
+    e.restoredPieces = restoredPieces;
     [self learn:e];
     _keys[h] = key;
     _entries[key] = e;
@@ -684,14 +706,16 @@ static std::vector<lt::download_priority_t> priorityVector(NSArray<NSNumber *> *
     __block auto p = std::move(params);
     [self answer:^(id r) {
         if ([r isKindOfClass:NSString.class]) completion(r, nil);
-        else completion(nil, r ?: makeError(PTErrorRejected, @"The torrent engine is not running."));
+        else completion(nil, r ?: makeError(PTErrorRejected, NSLocalizedString(@"The torrent engine is not running.", @"Failed to start a torrent")));
     } with:^id {
         auto existing = p.info_hashes.has_v1() ? self->_ses->find_torrent(p.info_hashes.v1)
                                                : self->_ses->find_torrent(p.info_hashes.v2);
         if (existing.is_valid()) {
             auto known = self->_keys.find(existing);
             if (known != self->_keys.end()) {
-                for (auto const &t : p.trackers) existing.add_tracker(lt::announce_entry(t));
+                if (!self->_entries.at(known->second).priv) {
+                    for (auto const &t : p.trackers) existing.add_tracker(lt::announce_entry(t));
+                }
                 NSString *k = str(known->second);
                 if (self->_entries[known->second].preview && preview) return k;
                 return makeError(PTErrorDuplicate, str(existing.status(lt::torrent_handle::query_name).name), k);
@@ -811,21 +835,21 @@ static std::vector<lt::download_priority_t> priorityVector(NSArray<NSNumber *> *
     }];
 }
 
-- (void)resume:(NSArray<NSString *> *)keys {
-    [self each:keys do:^(Entry &e) {
-        e.handle.clear_error();
-        e.handle.set_flags(lt::torrent_flags::auto_managed);
-        e.handle.resume();
-        [self save:e always:true];
-    }];
-}
+- (void)resume:(NSArray<NSString *> *)keys { [self resume:keys managed:YES]; }
+- (void)forceStart:(NSArray<NSString *> *)keys { [self resume:keys managed:NO]; }
 
-- (void)forceStart:(NSArray<NSString *> *)keys {
+- (void)resume:(NSArray<NSString *> *)keys managed:(BOOL)managed {
     [self each:keys do:^(Entry &e) {
         e.handle.clear_error();
-        e.handle.unset_flags(lt::torrent_flags::auto_managed);
+        e.storageError.clear();
+        e.handle.unset_flags(lt::torrent_flags::upload_mode | lt::torrent_flags::stop_when_ready);
+        bool const check = e.needsRecheck;
+        e.needsRecheck = false;
+        if (check) e.handle.force_recheck();
+        if (managed) e.handle.set_flags(lt::torrent_flags::auto_managed);
+        else e.handle.unset_flags(lt::torrent_flags::auto_managed);
         e.handle.resume();
-        [self save:e always:true];
+        if (!check) [self save:e always:true];
     }];
 }
 
@@ -845,7 +869,21 @@ static std::vector<lt::download_priority_t> priorityVector(NSArray<NSNumber *> *
 }
 
 - (void)recheck:(NSArray<NSString *> *)keys {
-    [self each:keys do:^(Entry &e) { e.handle.clear_error(); e.handle.force_recheck(); }];
+    [self each:keys do:^(Entry &e) {
+        auto const flags = e.handle.flags();
+        if (!e.handle.status(lt::status_flags_t{}).has_metadata) return;
+        bool const paused = bool(flags & lt::torrent_flags::paused) && !bool(flags & lt::torrent_flags::auto_managed);
+        e.handle.clear_error();
+        e.storageError.clear();
+        e.needsRecheck = false;
+        e.handle.unset_flags(lt::torrent_flags::upload_mode);
+        e.handle.force_recheck();
+        if (paused) {
+            // Checking requires a running torrent. Stop again before any transfer.
+            e.handle.set_flags(lt::torrent_flags::stop_when_ready);
+            e.handle.resume();
+        }
+    }];
 }
 
 - (void)reannounce:(NSArray<NSString *> *)keys {

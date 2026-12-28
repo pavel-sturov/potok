@@ -21,7 +21,18 @@ private struct GeneralSettings: View {
     @AppStorage(Pref.menuBarSpeed) private var menuBarSpeed = false
 
     var body: some View {
+        @Bindable var language = AppLanguage.shared
         Form {
+            Section {
+                Picker("Language", selection: $language.choice) {
+                    Text("System Default").tag(AppLanguage.Choice.system)
+                    Divider()
+                    ForEach(AppLanguage.Choice.allCases.filter { $0 != .system }, id: \.self) { choice in
+                        Text(verbatim: choice.nativeName).tag(choice)
+                    }
+                }
+                .onChange(of: language.choice) { Notifications.setUp() }
+            }
             Section("Downloads") {
                 LabeledContent("Save to") {
                     Button { if let url = FolderAccess.choose(message: "Choose where to save downloads") { FolderAccess.defaultFolder = url } } label: {
@@ -38,7 +49,7 @@ private struct GeneralSettings: View {
             }
             Section {
                 LabeledContent("Magnet links") {
-                    Text(DefaultHandler.name(for: URL(string: "magnet:?xt=urn:btih:0")!) ?? String(localized: "Not set"))
+                    Text(DefaultHandler.name(for: URL(string: "magnet:?xt=urn:btih:0")!) ?? AppLanguage.shared.string("Not set"))
                 }
             } footer: {
                 // The sandbox forbids changing this from inside the app, so say how instead of failing.
@@ -95,8 +106,8 @@ private struct SpeedSettings: View {
             }
             Section {
                 Toggle("Slow Mode", isOn: $slow)
-                LimitField(title: "Download", value: $slowDown, allowsUnlimited: false)
-                LimitField(title: "Upload", value: $slowUp, allowsUnlimited: false)
+                LimitField(title: "Download speed", value: $slowDown, allowsUnlimited: false)
+                LimitField(title: "Upload speed", value: $slowUp, allowsUnlimited: false)
             } footer: { Text("Slow Mode replaces the limits above. Turn it on from the toolbar when you need the bandwidth.").foregroundStyle(.secondary) }
             Section("Queue") {
                 Stepper("Active downloads: \(downloads)", value: $downloads, in: 1...50)

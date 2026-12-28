@@ -66,7 +66,7 @@ import Testing
         try Data().write(to: url)
     }
     private func plan(_ files: [String]) -> [String] {
-        TrashPlan.items(root: root, files: files).map { String($0.path.dropFirst(root.path.count + 1)) }
+        TrashPlan(root: root, files: files).items().map { String($0.path.dropFirst(root.path.count + 1)) }
     }
 
     @Test func wholeFolderWhenItIsOurs() throws {
@@ -81,6 +81,24 @@ import Testing
         try ["x.iso", "other"].forEach(touch)
         #expect(plan(["x.iso"]) == ["x.iso"])
     }
+    @Test func unrelatedFilesAndEmptyFoldersStayPut() throws {
+        try touch("A/movie.mkv")
+        try touch("A/notes.DS_Store")
+        try FileManager.default.createDirectory(at: root.appending(path: "A/empty"), withIntermediateDirectories: true)
+        #expect(plan(["A/movie.mkv"]) == ["A/movie.mkv"])
+        #expect(plan(["A/nothing"]) == [])
+    }
+
+    @Test func skipsSymlinksAndInvalidPaths() throws {
+        try touch("A/owned.txt")
+        try touch("Elsewhere/personal.txt")
+        try FileManager.default.createSymbolicLink(at: root.appending(path: "A/link"),
+                                                   withDestinationURL: root.appending(path: "Elsewhere"))
+        #expect(plan(["A/link/personal.txt", "A/owned.txt", "A/../Elsewhere/personal.txt"]) == ["A/owned.txt"])
+        #expect(plan(["/A/owned.txt", "A/./owned.txt", "A//owned.txt", "A/link"]) == [])
+        #expect(plan(["Elsewhere/personal.txt/subfile"]) == [])
+    }
+
     @Test func neverTheRoot() throws {
         try touch("A/1")
         #expect(plan(["", ".", "..", "../x", "missing/1"]).isEmpty)
@@ -91,6 +109,11 @@ import Testing
     @Test func percentNeverRoundsUpToDone() {
         #expect(!Format.percent(0.99999).contains("100"))
         #expect(Format.percent(1).contains("100"))
+    }
+    @Test func protectsEngineLimitsFromInvalidInput() {
+        #expect(Pref.bytesPerSecond(-1) == 0)
+        #expect(Pref.bytesPerSecond(2_000) == 2_000_000)
+        #expect(Pref.bytesPerSecond(Int.max) == 2_147_483_000)
     }
     @Test func rateHasNoBareBytes() {
         #expect(Format.rate(0) == Format.rate(300))

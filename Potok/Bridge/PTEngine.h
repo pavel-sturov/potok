@@ -165,7 +165,6 @@ NS_SWIFT_UI_ACTOR NS_SWIFT_NAME(EngineDelegate)
 - (void)engineDidUpdateStats:(PTSessionStats *)stats;
 - (void)engineDidRemove:(NSString *)key;
 - (void)engineDidFinish:(NSString *)key;
-- (void)engineDidReceiveMetadata:(NSString *)key;
 - (void)engineDidFail:(NSString *)key message:(NSString *)message;
 @end
 

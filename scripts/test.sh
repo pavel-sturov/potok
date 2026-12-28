@@ -10,7 +10,8 @@ xcodebuild -project Potok.xcodeproj -scheme Potok -derivedDataPath "$DD" build-f
   || { grep -E 'error:|FAILED' "$OUT/build.log" | sort -u; exit 1; }
 RUN="$(ls -t "$DD"/Build/Products/*.xctestrun | head -1)"
 
-PARTS=("model:LinkTests DiagnosisTests TrashPlanTests FormatTests"
+PARTS=("model:LinkTests DiagnosisTests TrashPlanTests FormatTests LanguageTests LibraryTests"
+  "storage:EngineTests/missingFilesDoNotOverwriteResumeState() EngineTests/verifyWhilePausedStaysPaused() EngineTests/writeErrorCanBeRetried()"
   "transfer:EngineTests/downloadsFromAPeerAndSurvivesRestart()"
   "magnet:EngineTests/magnetPreviewThenOnlyChosenFiles()"
   "control:EngineTests/pauseResumeAndDetails() EngineTests/rejectsGarbage()")
@@ -28,5 +29,5 @@ run_part() {
 
 pids=(); for p in "${PARTS[@]}"; do run_part "$p" & pids+=($!); done
 status=0; for i in "${!pids[@]}"; do wait "${pids[$i]}" || status=1; done
-grep -hE '✘|✔ (Test|Suite) |error:' "$OUT"/{model,transfer,magnet,control}.log | sort -u
+grep -hE '✘|✔ (Test|Suite) |error:' "$OUT"/{model,storage,transfer,magnet,control}.log | sort -u
 exit $status

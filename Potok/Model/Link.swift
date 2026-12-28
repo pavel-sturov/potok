@@ -1,7 +1,7 @@
 import Foundation
 
 /// Something the user pasted or dropped that leads to a torrent.
-enum Link: Equatable {
+nonisolated enum Link: Hashable {
     case magnet(String)
     case torrentURL(URL)
     case torrentFile(URL)
@@ -9,8 +9,9 @@ enum Link: Equatable {
     /// Finds every usable link in free-form text, bare info-hashes included.
     static func parse(_ text: String) -> [Link] {
         var found: [Link] = []
+        var seen = Set<Link>()
         for word in text.split(whereSeparator: { $0.isWhitespace || $0 == "\"" || $0 == "<" || $0 == ">" }) {
-            guard let link = parseWord(String(word)), !found.contains(link) else { continue }
+            guard let link = parseWord(String(word)), seen.insert(link).inserted else { continue }
             found.append(link)
         }
         return found

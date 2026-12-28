@@ -23,6 +23,16 @@ enum LibraryFilter: String, CaseIterable, Identifiable {
 enum SortOrder: String, CaseIterable, Identifiable {
     case added, name, progress, speed, size
     var id: Self { self }
+
+    func needsUpdate(from old: EngineSnapshot, to new: EngineSnapshot) -> Bool {
+        switch self {
+        case .added: old.addedTime != new.addedTime
+        case .name: old.name != new.name
+        case .progress: old.progress != new.progress || old.addedTime != new.addedTime
+        case .speed: old.downloadRate + old.uploadRate != new.downloadRate + new.uploadRate || old.addedTime != new.addedTime
+        case .size: old.bytesWanted != new.bytesWanted || old.addedTime != new.addedTime
+        }
+    }
 }
 
 /// A torrent waiting for the user's go-ahead in the add sheet.
@@ -31,6 +41,19 @@ struct AddRequest: Identifiable {
     let id = UUID()
     let source: Source
     let metadata: EngineMetadata
+}
+
+enum TorrentImportError: Error {
+    case tooLarge, invalidFile, unavailable, insecureLink
+
+    var message: LocalizedStringResource {
+        switch self {
+        case .tooLarge: "The .torrent file is larger than 10 MB. Check that you selected the torrent file itself."
+        case .invalidFile: "Choose a valid .torrent file or magnet link."
+        case .insecureLink: "Use an HTTPS link or open a .torrent file from your Mac."
+        case .unavailable: "The server could not provide the .torrent file. Check the link and try again."
+        }
+    }
 }
 
 struct Notice: Identifiable, Equatable {
@@ -62,13 +85,13 @@ final class TorrentStore: NSObject, EngineDelegate {
     var notice: Notice?
     var removalCandidates: [Torrent] = []
 
+    @ObservationIgnored var showMainWindow: (() -> Void)?
     @ObservationIgnored let engine: TorrentEngine
     @ObservationIgnored private var index: [String: Torrent] = [:]
-    @ObservationIgnored private var previews: [String: EngineSnapshot] = [:]
-    @ObservationIgnored private var previewWatchers: [String: () -> Void] = [:]
+    private var previews: [String: EngineSnapshot] = [:]
     @ObservationIgnored private var timer: Timer?
     @ObservationIgnored private var ticks = 0
-    @ObservationIgnored private var trashAfterRemoval: [String: [URL]] = [:]
+    @ObservationIgnored private var trashAfterRemoval: [String: TrashPlan] = [:]
     @ObservationIgnored private var prefsObserver: (any NSObjectProtocol)?
     @ObservationIgnored private var appliedConfig: [Int] = []
     @ObservationIgnored private let monitor = NWPathMonitor()
@@ -143,7 +166,7 @@ final class TorrentStore: NSObject, EngineDelegate {
     private func updateSleepAssertion() {
         let wanted = downloadRate > 0 && Pref.store.bool(forKey: Pref.keepAwake)
         if wanted, activity == nil {
-            activity = ProcessInfo.processInfo.beginActivity(options: [.idleSystemSleepDisabled, .userInitiated], reason: "Downloading")
+            activity = ProcessInfo.processInfo.beginActivity(options: [.idleSystemSleepDisabled, .userInitiated], reason: AppLanguage.shared.string("Downloading"))
         } else if !wanted, let a = activity {
             ProcessInfo.processInfo.endActivity(a)
             activity = nil
@@ -154,21 +177,40 @@ final class TorrentStore: NSObject, EngineDelegate {
 
     func engineDidUpdate(_ snapshots: [EngineSnapshot]) {
         isReady = true
+        var down = downloadRate, up = uploadRate
+        var recount = false, reorder = false
         for s in snapshots {
             if s.isPreview {
                 previews[s.key] = s
-                previewWatchers[s.key]?()
                 continue
             }
-            previews[s.key] = nil
-            if let t = index[s.key] { t.apply(s) } else {
+            if previews[s.key] != nil { previews[s.key] = nil }
+            down += s.downloadRate
+            up += s.uploadRate
+            if let t = index[s.key] {
+                let old = t.snapshot
+                down -= old.downloadRate
+                up -= old.uploadRate
+                let status = t.status, complete = t.isComplete
+                t.apply(s)
+                if status != t.status || complete != t.isComplete { recount = true }
+                // A rate change alone doesn't affect a library sorted by name or date.
+                if !reorder {
+                    reorder = sort.needsUpdate(from: old, to: s) || (!search.isEmpty && old.name != s.name)
+                }
+                enforceRatio(t)
+            } else {
                 let t = Torrent(s)
                 index[s.key] = t
                 torrents.append(t)
+                recount = true
+                enforceRatio(t)
             }
-            enforceRatio(index[s.key]!)
         }
-        refresh()
+        if down != downloadRate { downloadRate = down }
+        if up != uploadRate { uploadRate = up }
+        if recount { updateCounts() }
+        if recount || reorder { refresh() }
     }
 
     func engineDidUpdate(_ new: EngineSessionStats) {
@@ -179,25 +221,25 @@ final class TorrentStore: NSObject, EngineDelegate {
             || old.payloadDownloaded != new.payloadDownloaded || old.payloadUploaded != new.payloadUploaded {
             stats = new
         }
-        previewWatchers.values.forEach { $0() }
     }
 
     func engineDidRemove(_ key: String) {
         previews[key] = nil
         selection.remove(key)
-        if index.removeValue(forKey: key) != nil {
+        if let removed = index.removeValue(forKey: key) {
+            downloadRate -= removed.downloadRate
+            uploadRate -= removed.uploadRate
             torrents.removeAll { $0.id == key }
+            updateCounts()
             refresh()
         }
-        if let urls = trashAfterRemoval.removeValue(forKey: key) { trash(urls) }
+        if let plan = trashAfterRemoval.removeValue(forKey: key) { trash(plan) }
     }
 
     func engineDidFinish(_ key: String) {
         guard let t = index[key], t.sawDownloading else { return }
         Notifications.finished(t)
     }
-
-    func engineDidReceiveMetadata(_ key: String) { previewWatchers[key]?() }
 
     func engineDidFail(_ key: String, message: String) {
         // Ongoing errors live in the torrent's status; only failed moves need a separate word.
@@ -214,16 +256,13 @@ final class TorrentStore: NSObject, EngineDelegate {
         }
     }
 
-    /// Recomputes everything derived from the list, touching observed state only on real change.
-    private func refresh() {
-        let down = torrents.reduce(0) { $0 + $1.downloadRate }, up = torrents.reduce(0) { $0 + $1.uploadRate }
-        if down != downloadRate { downloadRate = down }
-        if up != uploadRate { uploadRate = up }
-
+    private func updateCounts() {
         var c: [LibraryFilter: Int] = [:]
         for f in LibraryFilter.allCases { c[f] = torrents.count { f.matches($0) } }
         if c != counts { counts = c }
+    }
 
+    private func refresh() {
         var list = torrents.filter { filter.matches($0) }
         if !search.isEmpty { list = list.filter { $0.displayName.localizedStandardContains(search) } }
         switch sort {
@@ -233,28 +272,34 @@ final class TorrentStore: NSObject, EngineDelegate {
         case .speed: list.sort { ($0.downloadRate + $0.uploadRate, $0.addedTime) > ($1.downloadRate + $1.uploadRate, $1.addedTime) }
         case .size: list.sort { ($0.bytesWanted, $0.addedTime) > ($1.bytesWanted, $1.addedTime) }
         }
-        if !list.elementsEqual(visible, by: ===) { visible = list }
+        if !list.elementsEqual(visible, by: ===) {
+            visible = list
+            if !selection.isEmpty { selection.formIntersection(list.map(\.id)) }
+        }
     }
 
     // MARK: Lookup
 
     subscript(id: String) -> Torrent? { index[id] }
-    var selected: [Torrent] { torrents.filter { selection.contains($0.id) } }
+    var selected: [Torrent] { visible.filter { selection.contains($0.id) } }
     func preview(_ key: String) -> EngineSnapshot? { previews[key] }
-    func watchPreview(_ key: String, _ onChange: (() -> Void)?) { previewWatchers[key] = onChange }
 
     // MARK: Adding
 
     func open(_ links: [Link]) {
+        guard !links.isEmpty else { return }
+        showMainWindow?()
         Task {
             var requests: [AddRequest] = []
             for link in links {
                 do { requests.append(try await Self.load(link)) }
-                catch { notice = Notice(title: String(localized: "Could not open the torrent"), message: error.localizedDescription) }
+                catch {
+                    notice = Notice(title: AppLanguage.shared.string("Could not open the torrent"),
+                                    message: Self.importMessage(for: error))
+                }
             }
             guard !requests.isEmpty else { return }
-            // One torrent gets a sheet; a pile of them goes straight in.
-            if requests.count > 1 || !Pref.store.bool(forKey: Pref.askOnAdd) {
+            if !Pref.store.bool(forKey: Pref.askOnAdd) {
                 for r in requests { add(r, to: FolderAccess.defaultFolder) }
             } else {
                 pending += requests
@@ -265,26 +310,58 @@ final class TorrentStore: NSObject, EngineDelegate {
     func paste(_ text: String) {
         let links = Link.parse(text)
         if links.isEmpty {
-            notice = Notice(title: String(localized: "No torrent link found"),
-                            message: String(localized: "Copy a magnet link, an info-hash, or a link to a .torrent file."))
+            showMainWindow?()
+            notice = Notice(title: AppLanguage.shared.string("No torrent link found"),
+                            message: AppLanguage.shared.string("Copy a magnet link, an info-hash, or a link to a .torrent file."))
         } else {
             open(links)
         }
     }
 
-    private static func load(_ link: Link) async throws -> AddRequest {
+    private static func importMessage(for error: any Error) -> String {
+        if let message = error as? TorrentImportError { return AppLanguage.shared.string(message.message) }
+        let e = error as NSError
+        if e.domain == engineErrorDomain && e.code == EngineErrorCode.invalid.rawValue {
+            return AppLanguage.shared.string("Choose a valid .torrent file or magnet link.")
+        }
+        return error.localizedDescription
+    }
+
+    @concurrent
+    static func load(_ link: Link) async throws -> AddRequest {
+        // Match libtorrent's default metadata file limit. A dropped disk image or
+        // a web page should never be read into memory as an unbounded Data value.
+        let limit = 10_000_000
+        let data: Data
         switch link {
         case .magnet(let uri):
             return AddRequest(source: .magnet(uri), metadata: try TorrentEngine.metadata(fromMagnet: uri))
         case .torrentFile(let url):
             let scoped = url.startAccessingSecurityScopedResource()
             defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-            let data = try Data(contentsOf: url)
-            return AddRequest(source: .file(data), metadata: try TorrentEngine.metadata(fromTorrentData: data))
+            let attributes = try url.resourceValues(forKeys: [.fileSizeKey, .isRegularFileKey])
+            guard attributes.isRegularFile == true else { throw TorrentImportError.invalidFile }
+            guard (attributes.fileSize ?? 0) <= limit else { throw TorrentImportError.tooLarge }
+            let handle = try FileHandle(forReadingFrom: url)
+            defer { try? handle.close() }
+            data = try handle.read(upToCount: limit + 1) ?? Data()
+            guard data.count <= limit else { throw TorrentImportError.tooLarge }
         case .torrentURL(let url):
-            let (data, _) = try await URLSession.shared.data(from: url)
-            return AddRequest(source: .file(data), metadata: try TorrentEngine.metadata(fromTorrentData: data))
+            guard url.scheme?.lowercased() == "https" else { throw TorrentImportError.insecureLink }
+            let (bytes, response) = try await URLSession.shared.bytes(from: url)
+            defer { bytes.task.cancel() }
+            guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
+                throw TorrentImportError.unavailable
+            }
+            guard response.expectedContentLength <= limit else { throw TorrentImportError.tooLarge }
+            var buffer = Data()
+            for try await byte in bytes {
+                guard buffer.count < limit else { throw TorrentImportError.tooLarge }
+                buffer.append(byte)
+            }
+            data = buffer
         }
+        return AddRequest(source: .file(data), metadata: try TorrentEngine.metadata(fromTorrentData: data))
     }
 
     func add(_ request: AddRequest, to folder: URL, priorities: [NSNumber]? = nil, paused: Bool = false, sequential: Bool = false) {
@@ -310,9 +387,9 @@ final class TorrentStore: NSObject, EngineDelegate {
         if e.domain == engineErrorDomain, e.code == EngineErrorCode.duplicate.rawValue, let key = e.userInfo[engineErrorKeyKey] as? String {
             filter = .all
             selection = [key]
-            notice = Notice(title: String(localized: "Already in the list"), message: e.localizedDescription)
+            notice = Notice(title: AppLanguage.shared.string("Already in the list"), message: e.localizedDescription)
         } else {
-            notice = Notice(title: String(localized: "Could not add the torrent"), message: e.localizedDescription)
+            notice = Notice(title: AppLanguage.shared.string("Could not add the torrent"), message: e.localizedDescription)
         }
     }
 
@@ -360,41 +437,20 @@ final class TorrentStore: NSObject, EngineDelegate {
             let root = URL(filePath: t.savePath, directoryHint: .isDirectory)
             engine.fetchFiles(t.id) { [self] files in
                 // The engine must let go of the files first; the trash runs once it confirms the removal.
-                trashAfterRemoval[t.id] = TrashPlan.items(root: root, files: files.filter { !$0.isPadding }.map(\.path))
+                trashAfterRemoval[t.id] = TrashPlan(root: root, files: files.filter { !$0.isPadding }.map(\.path))
                 engine.remove([t.id])
             }
         }
     }
 
-    private func trash(_ urls: [URL]) {
-        Task.detached(priority: .utility) {
-            try? await Task.sleep(for: .milliseconds(300)) // the engine closes its file handles on another thread
-            for url in urls { try? FileManager.default.trashItem(at: url, resultingItemURL: nil) }
-        }
-    }
-}
-
-/// Decides what to move to the Trash so that files the torrent does not own are never touched.
-nonisolated enum TrashPlan {
-    static func items(root: URL, files: [String]) -> [URL] {
-        let fm = FileManager.default
-        var plan: [URL] = []
-        let groups = Dictionary(grouping: files) { String($0.split(separator: "/", maxSplits: 1).first ?? "") }
-        for (top, paths) in groups where !top.isEmpty && top != "." && top != ".." {
-            let item = root.appending(path: top)
-            var isFolder: ObjCBool = false
-            guard fm.fileExists(atPath: item.path, isDirectory: &isFolder) else { continue }
-            if !isFolder.boolValue { plan.append(item); continue }
-
-            let owned = Set(paths)
-            let onDisk = (fm.enumerator(atPath: item.path)?.allObjects as? [String] ?? []).filter { sub in
-                var dir: ObjCBool = false
-                fm.fileExists(atPath: item.appending(path: sub).path, isDirectory: &dir)
-                return !dir.boolValue && !sub.hasSuffix(".DS_Store")
+    private func trash(_ plan: TrashPlan) {
+        Task {
+            do {
+                try await plan.moveToTrash()
+            } catch {
+                notice = Notice(title: AppLanguage.shared.string("Could not move files to the Trash"),
+                                message: error.localizedDescription)
             }
-            if onDisk.allSatisfy({ owned.contains(top + "/" + $0) }) { plan.append(item) }
-            else { plan += paths.map { root.appending(path: $0) }.filter { fm.fileExists(atPath: $0.path) } }
         }
-        return plan.sorted { $0.path < $1.path }
     }
 }

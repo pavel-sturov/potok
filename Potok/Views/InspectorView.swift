@@ -57,9 +57,20 @@ private struct TorrentInspector: View {
             }
         }
         // Only what is on screen gets fetched, and only while it is on screen.
+        .task(id: tab == .overview && !torrent.isComplete ? torrent.savePath : nil) {
+            freeSpace = nil
+            guard tab == .overview, !torrent.isComplete else { return }
+            while !Task.isCancelled {
+                if NSApp.occlusionState.contains(.visible) {
+                    let available = await FolderAccess.freeSpace(at: torrent.savePath)
+                    if !Task.isCancelled { freeSpace = available }
+                }
+                try? await Task.sleep(for: .seconds(15))
+            }
+        }
         .task(id: tab) {
             while !Task.isCancelled {
-                fetch()
+                if NSApp.occlusionState.contains(.visible) { fetch() }
                 try? await Task.sleep(for: .seconds(1))
             }
         }
@@ -67,14 +78,13 @@ private struct TorrentInspector: View {
 
     private func fetch() {
         let sections: DetailSections = switch tab {
-        case .overview: [.pieces, .trackers]
+        case .overview: torrent.isComplete ? [.trackers] : [.pieces, .trackers]
         case .files: .files
         case .peers: .peers
         case .trackers: .trackers
         }
         store.engine.fetchDetails(torrent.id, sections: sections, cellCount: PieceGrid.maxCells) { details = $0 }
-        if tab == .overview { freeSpace = FolderAccess.freeSpace(at: torrent.savePath) }
-        if files.isEmpty, torrent.hasMetadata { store.engine.fetchFiles(torrent.id) { files = FileNode.build($0) } }
+        if tab == .files, files.isEmpty, torrent.hasMetadata { store.engine.fetchFiles(torrent.id) { files = FileNode.build($0) } }
     }
 }
 
@@ -121,10 +131,10 @@ private struct OverviewTab: View {
                         StatRow("Peers", swarm(t.connectedPeers - t.connectedSeeds, t.swarmPeers))
                         if t.hasMetadata, !t.isComplete, t.availability >= 0 { StatRow("Copies online", Format.ratio(t.availability)) }
                         if t.pieceLength > 0 { StatRow("Pieces", "\(t.pieceCount) × \(Format.binary(t.pieceLength))") }
-                        StatRow("Added", Date(timeIntervalSince1970: t.addedTime).formatted(date: .abbreviated, time: .shortened))
-                        if t.completedTime > 0 { StatRow("Finished", Date(timeIntervalSince1970: t.completedTime).formatted(date: .abbreviated, time: .shortened)) }
+                        StatRow("Added", Format.date(t.addedTime))
+                        if t.completedTime > 0 { StatRow("Finished", Format.date(t.completedTime)) }
                         StatRow("Folder", (t.savePath as NSString).lastPathComponent)
-                        if t.isPrivate { StatRow("Access", String(localized: "Private torrent")) }
+                        if t.isPrivate { StatRow("Access", AppLanguage.shared.string("Private torrent")) }
                     }
                 }
             }
@@ -141,7 +151,7 @@ private struct OverviewTab: View {
     }
 
     private func swarm(_ connected: Int, _ total: Int) -> String {
-        total >= 0 ? String(localized: "\(connected) of \(max(total, connected))") : "\(connected)"
+        total >= 0 ? AppLanguage.shared.string("\(connected) of \(max(total, connected))") : "\(connected)"
     }
 
     private var findings: [Finding] {
@@ -187,8 +197,8 @@ private struct FindingCard: View {
         HStack(alignment: .top, spacing: 10) {
             Image(systemName: symbol).foregroundStyle(color).font(.system(size: 14, weight: .semibold)).frame(width: 18, height: 18)
             VStack(alignment: .leading, spacing: 3) {
-                Text(finding.title).font(.callout.weight(.semibold))
-                Text(finding.detail).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                Text(AppLanguage.shared.string(finding.title)).font(.callout.weight(.semibold))
+                Text(AppLanguage.shared.string(finding.detail)).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 if let action = finding.action {
                     Button(label(action)) { action == .networkSettings ? openSettings() : act(action) }
                         .controlSize(.small).padding(.top, 5)
@@ -398,8 +408,8 @@ private struct TrackersTab: View {
 enum TrackerPrompt {
     static func run(_ store: TorrentStore, _ torrent: Torrent) {
         let alert = NSAlert()
-        alert.messageText = String(localized: "Add trackers")
-        alert.informativeText = String(localized: "One address per line.")
+        alert.messageText = AppLanguage.shared.string("Add trackers")
+        alert.informativeText = AppLanguage.shared.string("One address per line.")
         let scroll = NSTextView.scrollableTextView()
         scroll.frame = NSRect(x: 0, y: 0, width: 360, height: 110)
         scroll.borderType = .bezelBorder
@@ -407,8 +417,8 @@ enum TrackerPrompt {
         text.isRichText = false
         text.font = .monospacedSystemFont(ofSize: 12, weight: .regular)
         alert.accessoryView = scroll
-        alert.addButton(withTitle: String(localized: "Add"))
-        alert.addButton(withTitle: String(localized: "Cancel"))
+        alert.addButton(withTitle: AppLanguage.shared.string("Add"))
+        alert.addButton(withTitle: AppLanguage.shared.string("Cancel"))
         alert.window.initialFirstResponder = text
         guard alert.runModal() == .alertFirstButtonReturn else { return }
         let urls = text.string.split(whereSeparator: \.isWhitespace).map(String.init).filter { $0.contains("://") }

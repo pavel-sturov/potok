@@ -6,6 +6,7 @@ struct AddSheet: View {
     let request: AddRequest
 
     @State private var folder = FolderAccess.defaultFolder
+    @State private var freeSpace: Int64?
     @State private var tree: [FileNode] = []
     @State private var fileCount = 0
     @State private var sizes: [Int: Int64] = [:]
@@ -14,7 +15,7 @@ struct AddSheet: View {
     @State private var startNow = true
     /// Set while a magnet link is being inspected by the engine.
     @State private var previewKey: String?
-    @State private var preview: EngineSnapshot?
+    private var preview: EngineSnapshot? { previewKey.flatMap(store.preview) }
     @State private var accepted = false
 
     private var isMagnet: Bool { if case .magnet = request.source { true } else { false } }
@@ -34,7 +35,20 @@ struct AddSheet: View {
             options.padding(20)
         }
         .frame(width: 580)
-        .onAppear(perform: begin)
+        .task { await begin() }
+        .task(id: folder) {
+            freeSpace = nil
+            let available = await FolderAccess.freeSpace(at: folder.plainPath)
+            if !Task.isCancelled { freeSpace = available }
+        }
+        .task(id: preview?.hasMetadata) {
+            guard let previewKey, preview?.hasMetadata == true, !hasFiles else { return }
+            let files = await withCheckedContinuation { continuation in
+                store.engine.fetchFiles(previewKey) { continuation.resume(returning: $0) }
+            }
+            guard !Task.isCancelled, !files.isEmpty else { return }
+            withAnimation(.easeOut(duration: 0.2)) { show(files) }
+        }
         .onDisappear(perform: end)
     }
 
@@ -107,7 +121,7 @@ struct AddSheet: View {
                 } label: { Label(folder.lastPathComponent, systemImage: "folder.fill").labelStyle(.titleAndIcon) }
                     .fixedSize()
                 Spacer()
-                if let free = FolderAccess.freeSpace(at: folder.plainPath) {
+                if let free = freeSpace {
                     let short = selectedSize > free
                     Label("\(Format.bytes(free)) free", systemImage: short ? "exclamationmark.triangle.fill" : "internaldrive")
                         .foregroundStyle(short ? AnyShapeStyle(Theme.bad) : AnyShapeStyle(.secondary)).font(.callout)
@@ -121,7 +135,7 @@ struct AddSheet: View {
             HStack {
                 Spacer()
                 Button("Cancel", role: .cancel) { dismiss() }.keyboardShortcut(.cancelAction)
-                Button("Download", action: accept).keyboardShortcut(.defaultAction).disabled(hasFiles && selected.isEmpty)
+                Button("Download", action: accept).keyboardShortcut(.defaultAction).disabled((isMagnet && previewKey == nil) || (hasFiles && selected.isEmpty))
             }
             .controlSize(.large)
         }
@@ -129,26 +143,24 @@ struct AddSheet: View {
 
     // MARK: Flow
 
-    private func begin() {
+    private func begin() async {
         switch request.source {
         case .file: show(request.metadata.files)
         case .magnet(let uri):
-            store.engine.addMagnet(uri, savePath: folder.plainPath, preview: true, extraTrackers: Pref.trackerList) { key, error in
-                guard let key else { dismiss(); if let error { store.report(error) }; return }
-                previewKey = key
-                if accepted { return finish(key) } // the button was faster than the engine
-                store.watchPreview(key) { refresh(key) }
-                refresh(key)
+            let (key, error) = await withCheckedContinuation { continuation in
+                store.engine.addMagnet(uri, savePath: folder.plainPath, preview: true, extraTrackers: Pref.trackerList) {
+                    continuation.resume(returning: ($0, $1))
+                }
             }
-        }
-    }
-
-    private func refresh(_ key: String) {
-        preview = store.preview(key)
-        guard !hasFiles, preview?.hasMetadata == true else { return }
-        store.engine.fetchFiles(key) { files in
-            guard !hasFiles, !files.isEmpty else { return }
-            withAnimation(.easeOut(duration: 0.2)) { show(files) }
+            // The sheet can close while the engine is still creating its preview.
+            if Task.isCancelled {
+                if let key { store.engine.remove([key]) }
+            } else if let key {
+                previewKey = key
+            } else {
+                dismiss()
+                if let error { store.report(error) }
+            }
         }
     }
 
@@ -174,7 +186,6 @@ struct AddSheet: View {
     }
 
     private func finish(_ key: String) {
-        store.watchPreview(key, nil)
         store.engine.acceptPreview(key, savePath: folder.plainPath, priorities: priorities, paused: !startNow, sequential: sequential)
         store.filter = .all
         store.selection = [key]
@@ -182,7 +193,6 @@ struct AddSheet: View {
 
     private func end() {
         guard !accepted, let previewKey else { return }
-        store.watchPreview(previewKey, nil)
         store.engine.remove([previewKey])
     }
 }

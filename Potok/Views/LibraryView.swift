@@ -140,7 +140,7 @@ private struct RowDetail: View {
 
     private var sizes: String {
         guard torrent.hasMetadata else { return "—" }
-        return String(localized: "\(Format.bytes(torrent.bytesDone)) of \(Format.bytes(torrent.bytesWanted))")
+        return AppLanguage.shared.string("\(Format.bytes(torrent.bytesDone)) of \(Format.bytes(torrent.bytesWanted))")
     }
 }
 

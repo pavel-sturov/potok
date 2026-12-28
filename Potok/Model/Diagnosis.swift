@@ -73,7 +73,7 @@ struct Diagnosis {
             } else if m.contains("permission") || m.contains("not permitted") {
                 add("no-access", .blocker, "No access to the folder",
                     "macOS did not let Potok write there. Choose the folder again to restore access.", .chooseFolder)
-            } else if m.contains("no such file") {
+            } else if m.contains("no such file") || m.contains("mismatching file size") {
                 add("missing", .blocker, "The files are gone",
                     "The download folder was moved, deleted, or its drive is not connected.", .retry)
             } else {

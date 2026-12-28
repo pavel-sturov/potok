@@ -10,7 +10,7 @@ enum Notifications {
         center.delegate = delegate
         center.setNotificationCategories([
             UNNotificationCategory(identifier: "finished", actions: [
-                UNNotificationAction(identifier: "reveal", title: String(localized: "Show in Finder")),
+                UNNotificationAction(identifier: "reveal", title: AppLanguage.shared.string("Show in Finder")),
             ], intentIdentifiers: []),
         ])
     }
@@ -18,7 +18,7 @@ enum Notifications {
     static func finished(_ t: Torrent) {
         guard Pref.store.bool(forKey: Pref.notify) else { return }
         let content = UNMutableNotificationContent()
-        content.title = String(localized: "Download complete")
+        content.title = AppLanguage.shared.string("Download complete")
         content.body = t.displayName
         content.sound = .default
         content.categoryIdentifier = "finished"

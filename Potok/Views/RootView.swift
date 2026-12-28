@@ -6,6 +6,7 @@ struct RootView: View {
     @AppStorage(Pref.inspector) private var showInspector = true
     @AppStorage(Pref.slowMode) private var slowMode = false
     @State private var isDropTarget = false
+    @Environment(\.openWindow) private var openWindow
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -20,11 +21,17 @@ struct RootView: View {
         .inspector(isPresented: $showInspector) {
             InspectorView().inspectorColumnWidth(min: 290, ideal: 330, max: 460)
         }
+        .onAppear {
+            store.showMainWindow = { [openWindow] in
+                openWindow(id: "main")
+                NSApp.activate()
+            }
+        }
         .overlay { if isDropTarget { DropOverlay().transition(.opacity) } }
         .animation(.easeOut(duration: 0.15), value: isDropTarget)
         .onDrop(of: [.fileURL, .url, .plainText], isTargeted: $isDropTarget, perform: drop)
         .sheet(item: Binding(get: { store.pending.first }, set: { if $0 == nil, !store.pending.isEmpty { store.pending.removeFirst() } })) {
-            AddSheet(request: $0)
+            AddSheet(request: $0).id($0.id)
         }
         .sheet(isPresented: $store.isEnteringLink) { LinkSheet() }
         .alert(store.notice?.title ?? "", isPresented: Binding(get: { store.notice != nil }, set: { if !$0 { store.notice = nil } })) {

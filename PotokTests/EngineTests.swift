@@ -8,13 +8,12 @@ import Testing
 final class EngineTests {
     final class Recorder: NSObject, EngineDelegate {
         var latest: [String: EngineSnapshot] = [:]
-        var finished: Set<String> = [], removed: Set<String> = [], gotMetadata: Set<String> = []
+        var finished: Set<String> = [], removed: Set<String> = []
         var stats: EngineSessionStats?
         func engineDidUpdate(_ s: [EngineSnapshot]) { for x in s { latest[x.key] = x } }
         func engineDidUpdate(_ s: EngineSessionStats) { stats = s }
         func engineDidRemove(_ key: String) { removed.insert(key) }
         func engineDidFinish(_ key: String) { finished.insert(key) }
-        func engineDidReceiveMetadata(_ key: String) { gotMetadata.insert(key) }
         func engineDidFail(_ key: String, message: String) { Issue.record("engine error: \(message)") }
     }
 
@@ -175,6 +174,77 @@ final class EngineTests {
         #expect(d.trackers.isEmpty)
         let done = d.fileProgress.withUnsafeBytes { $0.bindMemory(to: Int64.self).reduce(0, +) }
         #expect(done >= 33_001_200)
+        await leech.stop()
+        await seed.stop()
+    }
+
+    @Test func missingFilesDoNotOverwriteResumeState() async throws {
+        let first = try Node(root, "first", port: 47_841)
+        let (_, torrent) = try makeContent(in: first.files)
+        let key = try await first.add(torrent)
+        try await first.wait("initial seed") { first.recorder.latest[key]?.state == .seeding }
+        await first.stop()
+        let resume = first.state.appending(path: "Torrents/\(key).resume")
+        let good = try Data(contentsOf: resume)
+        let album = first.files.appending(path: "Album")
+        let offline = root.appending(path: "offline")
+        try FileManager.default.moveItem(at: album, to: offline)
+        let second = try Node(root, "first", port: 47_842)
+        try await second.wait("restore missing files") { second.recorder.latest[key] != nil }
+        try await Task.sleep(for: .milliseconds(500))
+        second.engine.poll()
+        try await Task.sleep(for: .milliseconds(200))
+        #expect(second.recorder.latest[key]?.errorMessage != nil)
+        #expect(second.recorder.latest[key]?.isPaused == true)
+        await second.stop()
+        #expect(try Data(contentsOf: resume) == good)
+        let third = try Node(root, "first", port: 47_843)
+        try await third.wait("missing again", seconds: 3) { third.recorder.latest[key]?.errorMessage != nil }
+        try FileManager.default.moveItem(at: offline, to: album)
+        third.engine.resume([key])
+        try await third.wait("recheck reconnected files", seconds: 5) { third.recorder.latest[key]?.state == .seeding }
+        #expect(third.recorder.latest[key]?.progress == 1)
+        #expect(third.recorder.latest[key]?.allTimeDownload == 0)
+        await third.stop()
+    }
+
+    @Test func verifyWhilePausedStaysPaused() async throws {
+        let node = try Node(root, "paused", port: 47_851)
+        let (names, torrent) = try makeContent(in: node.files)
+        let key = try await node.add(torrent)
+        try await node.wait("seed") { node.recorder.latest[key]?.state == .seeding }
+        node.engine.pause([key])
+        try await node.wait("paused seed") { node.recorder.latest[key]?.isPaused == true }
+        for complete in [true, false] {
+            if !complete { try FileManager.default.removeItem(at: node.files.appending(path: names[1])) }
+            node.recorder.latest.removeValue(forKey: key)
+            node.engine.recheck([key])
+            try await node.wait("verify paused", seconds: 4) {
+                guard let s = node.recorder.latest[key], s.isPaused else { return false }
+                return complete ? s.progress == 1 && s.state == .seeding : s.progress > 0 && s.progress < 1 && s.state == .downloading
+            }
+        }
+        await node.stop()
+    }
+
+    @Test func writeErrorCanBeRetried() async throws {
+        let seed = try Node(root, "seed", port: 47_861), leech = try Node(root, "leech", port: 47_862)
+        let (_, torrent) = try makeContent(in: seed.files)
+        let key = try await seed.add(torrent)
+        try await seed.wait("seed") { seed.recorder.latest[key]?.state == .seeding }
+        let album = leech.files.appending(path: "Album")
+        let manager = FileManager.default
+        try manager.createDirectory(at: album, withIntermediateDirectories: false)
+        try manager.setAttributes([.posixPermissions: 0o500], ofItemAtPath: album.path)
+        defer { try? manager.setAttributes([.posixPermissions: 0o700], ofItemAtPath: album.path) }
+        _ = try await leech.add(torrent)
+        leech.engine.connect(key, host: "127.0.0.1", port: seed.port)
+        try await leech.wait("write error", seconds: 8) { leech.recorder.latest[key]?.errorMessage != nil }
+        try manager.setAttributes([.posixPermissions: 0o700], ofItemAtPath: album.path)
+        leech.engine.resume([key])
+        leech.engine.connect(key, host: "127.0.0.1", port: seed.port)
+        try await leech.wait("retry write", seconds: 12) { leech.recorder.latest[key]?.progress == 1 }
+        #expect(leech.recorder.latest[key]?.errorMessage == nil)
         await leech.stop()
         await seed.stop()
     }

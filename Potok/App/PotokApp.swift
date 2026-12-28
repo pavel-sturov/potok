@@ -9,6 +9,7 @@ struct PotokApp: App {
         Window("Potok", id: "main") {
             RootView()
                 .environment(delegate.store)
+                .modifier(Translated())
                 .frame(minWidth: 780, minHeight: 460)
         }
         .defaultSize(width: 1180, height: 740)
@@ -16,13 +17,19 @@ struct PotokApp: App {
         .commands { AppCommands(store: delegate.store) }
 
         MenuBarExtra(isInserted: $showMenuBar) {
-            MenuBarView().environment(delegate.store)
+            MenuBarView().environment(delegate.store).modifier(Translated())
         } label: {
-            MenuBarLabel(store: delegate.store)
+            MenuBarLabel(store: delegate.store).modifier(Translated())
         }
         .menuBarExtraStyle(.window)
 
-        Settings { SettingsView().environment(delegate.store) }
+        Settings { SettingsView().environment(delegate.store).modifier(Translated()) }
+    }
+}
+
+private struct Translated: ViewModifier {
+    func body(content: Content) -> some View {
+        content.environment(\.locale, AppLanguage.shared.locale)
     }
 }
 
@@ -76,35 +83,38 @@ struct AppCommands: Commands {
 
     var body: some Commands {
         CommandGroup(replacing: .newItem) {
-            Button("Open Torrent…", systemImage: "folder") { OpenPanel.run(store) }.keyboardShortcut("o")
-            Button("Add Link…", systemImage: "link") { store.isEnteringLink = true }.keyboardShortcut("l")
+            Button(AppLanguage.shared.string("Open Torrent…"), systemImage: "folder") { OpenPanel.run(store) }.keyboardShortcut("o")
+            Button(AppLanguage.shared.string("Add Link…"), systemImage: "link") {
+                store.showMainWindow?()
+                store.isEnteringLink = true
+            }.keyboardShortcut("l")
         }
         CommandGroup(after: .sidebar) {
-            Toggle("Show Details", systemImage: "sidebar.right", isOn: $showInspector).keyboardShortcut("i", modifiers: [.command, .option])
+            Toggle(AppLanguage.shared.string("Show Details"), systemImage: "sidebar.right", isOn: $showInspector).keyboardShortcut("i", modifiers: [.command, .option])
             Divider()
             ForEach(Array(LibraryFilter.allCases.enumerated()), id: \.element) { i, f in
                 Button(f.title) { store.filter = f }.keyboardShortcut(KeyEquivalent(Character("\(i + 1)")))
             }
             Divider()
         }
-        CommandMenu("Torrent") {
+        CommandMenu(AppLanguage.shared.string("Torrent")) {
             let selected = store.selected
-            Button(selected.contains(where: \.isRunning) ? "Pause" : "Resume", systemImage: selected.contains(where: \.isRunning) ? "pause" : "play") {
+            Button(AppLanguage.shared.string(selected.contains(where: \.isRunning) ? "Pause" : "Resume"), systemImage: selected.contains(where: \.isRunning) ? "pause" : "play") {
                 store.toggle(selected)
             }.keyboardShortcut("p").disabled(selected.isEmpty)
-            Button("Pause All", systemImage: "pause.circle") { store.engine.pause(store.torrents.filter(\.isRunning).map(\.id)) }
-            Button("Resume All", systemImage: "play.circle") { store.engine.resume(store.torrents.filter { !$0.isRunning && !$0.isComplete }.map(\.id)) }
+            Button(AppLanguage.shared.string("Pause All"), systemImage: "pause.circle") { store.engine.pause(store.torrents.filter(\.isRunning).map(\.id)) }
+            Button(AppLanguage.shared.string("Resume All"), systemImage: "play.circle") { store.engine.resume(store.torrents.filter { !$0.isRunning && !$0.isComplete }.map(\.id)) }
             Divider()
-            Button("Show in Finder", systemImage: "folder") { store.reveal(selected) }.keyboardShortcut("r").disabled(selected.isEmpty)
-            Button("Copy Magnet Link", systemImage: "link") { store.copyMagnets(selected) }
+            Button(AppLanguage.shared.string("Show in Finder"), systemImage: "folder") { store.reveal(selected) }.keyboardShortcut("r").disabled(selected.isEmpty)
+            Button(AppLanguage.shared.string("Copy Magnet Link"), systemImage: "link") { store.copyMagnets(selected) }
                 .keyboardShortcut("c", modifiers: [.command, .shift]).disabled(selected.isEmpty)
-            Button("Find More Peers", systemImage: "antenna.radiowaves.left.and.right") { store.engine.reannounce(selected.map(\.id)) }
+            Button(AppLanguage.shared.string("Find More Peers"), systemImage: "antenna.radiowaves.left.and.right") { store.engine.reannounce(selected.map(\.id)) }
                 .disabled(selected.isEmpty)
-            Button("Verify Files", systemImage: "checkmark.shield") { store.engine.recheck(selected.map(\.id)) }.disabled(selected.isEmpty)
+            Button(AppLanguage.shared.string("Verify Files"), systemImage: "checkmark.shield") { store.engine.recheck(selected.map(\.id)) }.disabled(selected.isEmpty)
             Divider()
-            Toggle("Slow Mode", systemImage: "tortoise", isOn: $slowMode).keyboardShortcut("l", modifiers: [.command, .shift])
+            Toggle(AppLanguage.shared.string("Slow Mode"), systemImage: "tortoise", isOn: $slowMode).keyboardShortcut("l", modifiers: [.command, .shift])
             Divider()
-            Button("Remove…", systemImage: "trash") { store.removalCandidates = selected }
+            Button(AppLanguage.shared.string("Remove…"), systemImage: "trash") { store.removalCandidates = selected }
                 .keyboardShortcut(.delete).disabled(selected.isEmpty)
         }
     }

@@ -56,21 +56,24 @@ enum FolderAccess {
         panel.canChooseFiles = false
         panel.canCreateDirectories = true
         panel.directoryURL = start ?? defaultFolder
-        panel.message = String(localized: message)
-        panel.prompt = String(localized: "Choose")
+        panel.message = AppLanguage.shared.string(message)
+        panel.prompt = AppLanguage.shared.string("Choose")
         guard panel.runModal() == .OK, let url = panel.url else { return nil }
         remember(url)
         return url
     }
 
-    static func freeSpace(at path: String) -> Int64? {
+    @concurrent
+    static func freeSpace(at path: String) async -> Int64? {
         // The folder may not exist yet; its nearest existing parent is on the same volume.
         var url = URL(filePath: path, directoryHint: .isDirectory)
         while !FileManager.default.fileExists(atPath: url.path), url.pathComponents.count > 1 {
             url.deleteLastPathComponent()
         }
-        return try? url.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])
-            .volumeAvailableCapacityForImportantUsage
+        // Removable volumes can report zero for important usage while still having space.
+        if let available = try? url.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])
+            .volumeAvailableCapacityForImportantUsage, available > 0 { return available }
+        return (try? url.resourceValues(forKeys: [.volumeAvailableCapacityKey]).volumeAvailableCapacity).map(Int64.init)
     }
 
     private static var bookmarks: [String: Data] {
