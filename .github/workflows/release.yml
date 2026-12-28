@@ -1,0 +1,43 @@
+name: Build and release Potok
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: macos-26
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check the toolchain
+        run: |
+          test "$(uname -m)" = arm64
+          xcodebuild -version
+          test "v$(awk '/MARKETING_VERSION =/ {gsub(/;/, "", $3); print $3; exit}' Potok.xcodeproj/project.pbxproj)" = "$GITHUB_REF_NAME"
+      - name: Build pinned dependencies
+        run: scripts/build-deps.sh
+      - name: Run unit and loopback transfer tests
+        run: |
+          xcodebuild -project Potok.xcodeproj -scheme Potok -configuration Debug \
+            -derivedDataPath build/DerivedData -destination 'platform=macOS,arch=arm64' test
+      - name: Build and verify the disk image
+        run: |
+          scripts/build.sh Release
+          scripts/package-dmg.sh
+          scripts/verify-dmg.sh build/Potok.dmg "$GITHUB_REF_NAME"
+          (cd build && shasum -a 256 -c Potok.dmg.sha256)
+      - name: Publish the DMG and checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" build/Potok.dmg build/Potok.dmg.sha256 \
+            --verify-tag --title "Potok $GITHUB_REF_NAME for Mac" \
+            --notes-file docs/release-notes.md

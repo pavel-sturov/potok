@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="48" viewBox="0 0 270 48" role="img" aria-label="Download Potok for Mac">
+  <rect x="1" y="1" width="268" height="46" rx="14" fill="#08786f"/>
+  <path d="M32 13v14m-6-6 6 6 6-6M22 28v3q0 3 3 3h14q3 0 3-3v-3" stroke="white" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="55" y="30" fill="white" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="600" font-size="16">Download Potok for Mac</text>
+</svg>
