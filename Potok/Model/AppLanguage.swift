@@ -10,6 +10,7 @@ final class AppLanguage {
         case chinese = "zh-Hans"
         case spanish = "es"
         case german = "de"
+        case russian = "ru"
 
         var locale: Locale {
             self == .system ? .autoupdatingCurrent : Locale(identifier: rawValue)

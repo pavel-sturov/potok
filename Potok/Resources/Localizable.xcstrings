@@ -21,6 +21,12 @@
             "value": "%@ disponibles"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Свободно %@"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -41,6 +47,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tiempo restante: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Осталось %@"
           }
         },
         "zh-Hans": {
@@ -65,6 +77,12 @@
             "value": "Quedan %@ por descargar y solo hay %@ disponibles."
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Осталось скачать %@, а свободно только %@."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -85,6 +103,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ de %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ из %@"
           }
         },
         "zh-Hans": {
@@ -174,6 +198,46 @@
                     "stringUnit": {
                       "state": "translated",
                       "value": "%arg archivos"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбрано %1$@ · %2$lld из %#@n3@"
+          },
+          "substitutions": {
+            "n3": {
+              "argNum": 3,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg файлов"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg файлов"
+                    }
+                  },
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg файла"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg файлов"
                     }
                   }
                 }
@@ -275,6 +339,46 @@
             }
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · осталось %2$@ · %#@n3@"
+          },
+          "substitutions": {
+            "n3": {
+              "argNum": 3,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пира"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пиров"
+                    }
+                  },
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пир"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пиров"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -369,6 +473,46 @@
             }
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %#@n2@"
+          },
+          "substitutions": {
+            "n2": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пира"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пиров"
+                    }
+                  },
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пир"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пиров"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -389,6 +533,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ · en cola"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · в очереди"
           }
         },
         "zh-Hans": {
@@ -413,6 +563,12 @@
             "value": "%@ · buscando pares…"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · ищем пиров…"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -435,6 +591,12 @@
             "value": "%@ · en pausa"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · пауза"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -455,6 +617,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ · ratio %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · рейтинг %@"
           }
         },
         "zh-Hans": {
@@ -544,6 +712,46 @@
                     "stringUnit": {
                       "state": "translated",
                       "value": "%arg pares"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · рейтинг %2$@ · %#@n3@"
+          },
+          "substitutions": {
+            "n3": {
+              "argNum": 3,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пира"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пиров"
+                    }
+                  },
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пир"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пиров"
                     }
                   }
                 }
@@ -645,6 +853,46 @@
             }
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · ждём %#@n2@"
+          },
+          "substitutions": {
+            "n2": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пиров"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пиров"
+                    }
+                  },
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пира"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пиров"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -665,6 +913,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@/s"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/с"
           }
         },
         "zh-Hans": {
@@ -754,6 +1008,46 @@
                     "stringUnit": {
                       "state": "translated",
                       "value": "Se conocen %arg direcciones, pero ninguna ha aceptado la conexión todavía."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Известно %#@n1@, но ни один пока не принял соединение."
+          },
+          "substitutions": {
+            "n1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg адреса"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg адресов"
+                    }
+                  },
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg адрес"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg адресов"
                     }
                   }
                 }
@@ -855,6 +1149,46 @@
             }
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Найдено: %#@n1@"
+          },
+          "substitutions": {
+            "n1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg ссылки"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg ссылок"
+                    }
+                  },
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg ссылка"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg ссылок"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -877,6 +1211,12 @@
             "value": "%lld más"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ещё %lld"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -897,6 +1237,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld de %lld"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld из %lld"
           }
         },
         "zh-Hans": {
@@ -993,6 +1339,46 @@
             }
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На связи %#@n1@, но пока они заняты другими. Обычно отдача начинается за несколько минут."
+          },
+          "substitutions": {
+            "n1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пира"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пиров"
+                    }
+                  },
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пир"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пиров"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1058,6 +1444,46 @@
                     "stringUnit": {
                       "state": "translated",
                       "value": "%arg semillas"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@n1@"
+          },
+          "substitutions": {
+            "n1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg сида"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg сидов"
+                    }
+                  },
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg сид"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg сидов"
                     }
                   }
                 }
@@ -1159,6 +1585,46 @@
             }
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@n1@"
+          },
+          "substitutions": {
+            "n1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg торрента"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg торрентов"
+                    }
+                  },
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg торрент"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg торрентов"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1179,6 +1645,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "0 kB/s"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "0 кБ/с"
           }
         },
         "zh-Hans": {
@@ -1203,6 +1675,12 @@
             "value": "Acceso"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Доступ"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1223,6 +1701,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Descargas simultáneas: %lld"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Одновременных загрузок: %lld"
           }
         },
         "zh-Hans": {
@@ -1247,6 +1731,12 @@
             "value": "Torrents compartidos a la vez: %lld"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Одновременных раздач: %lld"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1267,6 +1757,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Añadir"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавить"
           }
         },
         "zh-Hans": {
@@ -1291,6 +1787,12 @@
             "value": "Añadir enlace…"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавить ссылку…"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1311,6 +1813,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Añadir rastreadores…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавить трекеры…"
           }
         },
         "zh-Hans": {
@@ -1335,6 +1843,12 @@
             "value": "Añadir un enlace"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавить ссылку"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1355,6 +1869,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Añadir un torrent"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавить торрент"
           }
         },
         "zh-Hans": {
@@ -1379,6 +1899,12 @@
             "value": "Añadir rastreadores"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавить трекеры"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1399,6 +1925,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Añadido"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавлен"
           }
         },
         "zh-Hans": {
@@ -1423,6 +1955,12 @@
             "value": "Se añaden a todos los torrents públicos nuevos. Una dirección por línea."
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавляются ко всем новым публичным торрентам, по одному адресу в строке."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1443,6 +1981,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Todos"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Все"
           }
         },
         "zh-Hans": {
@@ -1467,6 +2011,12 @@
             "value": "Ya está en la lista"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уже есть в списке"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1487,6 +2037,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Otra app usa este puerto. Elige otro en Ajustes."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Его использует другое приложение. Выберите другой порт в настройках."
           }
         },
         "zh-Hans": {
@@ -1511,6 +2067,12 @@
             "value": "Otra app usa este puerto. Elige otro en Ajustes."
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Порт использует другое приложение. Выберите другой в настройках."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1533,6 +2095,12 @@
             "value": "Volver a consultar"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Опросить снова"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1553,6 +2121,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Preguntar antes de añadir un torrent"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спрашивать перед добавлением торрента"
           }
         },
         "zh-Hans": {
@@ -1627,6 +2201,46 @@
             }
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спрашиваем о пирах %#@n1@ DHT…"
+          },
+          "substitutions": {
+            "n1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg узла"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg узлов"
+                    }
+                  },
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg узел"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg узлов"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1647,6 +2261,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Consultando…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запрос…"
           }
         },
         "zh-Hans": {
@@ -1671,6 +2291,12 @@
             "value": "Cancelar"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отменить"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1691,6 +2317,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se puede acceder a la red de pares"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет связи с сетью пиров"
           }
         },
         "zh-Hans": {
@@ -1715,6 +2347,12 @@
             "value": "Verificando archivos"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверка файлов"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1735,6 +2373,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verificando archivos…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверка файлов…"
           }
         },
         "zh-Hans": {
@@ -1759,6 +2403,12 @@
             "value": "Seleccionar"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбрать"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1779,6 +2429,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Elegir carpeta…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбрать папку…"
           }
         },
         "zh-Hans": {
@@ -1803,6 +2459,12 @@
             "value": "Elige una carpeta nueva para «%@»"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите новую папку для «%@»"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1823,6 +2485,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Elige un archivo .torrent o un enlace magnet válido."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите корректный файл .torrent или magnet-ссылку."
           }
         },
         "zh-Hans": {
@@ -1847,6 +2515,12 @@
             "value": "Elige dónde guardar las descargas"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите, куда сохранять загрузки"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1867,6 +2541,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Elige dónde guardar la descarga"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите, куда сохранить загрузку"
           }
         },
         "zh-Hans": {
@@ -1891,6 +2571,12 @@
             "value": "Potok compara los archivos del disco con el torrent. La descarga empezará al terminar la verificación."
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сверяем файлы на диске с торрентом. Загрузка начнётся после проверки."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1913,6 +2599,12 @@
             "value": "Completados"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завершённые"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1933,6 +2625,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Los pares conectados solo tienen parte de los datos. La descarga continuará cuando haya una semilla disponible."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У подключённых пиров есть только часть данных. Загрузка продолжится, когда появится сид."
           }
         },
         "zh-Hans": {
@@ -2022,6 +2720,46 @@
                     "stringUnit": {
                       "state": "translated",
                       "value": "%arg pares"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подключено: %#@n1@"
+          },
+          "substitutions": {
+            "n1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пира"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пиров"
+                    }
+                  },
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пир"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пиров"
                     }
                   }
                 }
@@ -2123,6 +2861,46 @@
             }
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подключено: %#@n1@. Ждём, пока кто-нибудь его пришлёт."
+          },
+          "substitutions": {
+            "n1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пира"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пиров"
+                    }
+                  },
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пир"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пиров"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2217,6 +2995,46 @@
             }
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подключено · %#@n1@"
+          },
+          "substitutions": {
+            "n1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пира"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пиров"
+                    }
+                  },
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пир"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пиров"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2237,6 +3055,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Conectando a la red…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подключаемся к сети…"
           }
         },
         "zh-Hans": {
@@ -2261,6 +3085,12 @@
             "value": "Conectando…"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подключение…"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2281,6 +3111,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Conexión"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Соединение"
           }
         },
         "zh-Hans": {
@@ -2305,6 +3141,12 @@
             "value": "Conexiones: %lld"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Соединений: %lld"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2325,6 +3167,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Continuar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Продолжить"
           }
         },
         "zh-Hans": {
@@ -2349,6 +3197,12 @@
             "value": "Copias en línea"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Копий в сети"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2369,6 +3223,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copiar enlace magnet"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопировать magnet-ссылку"
           }
         },
         "zh-Hans": {
@@ -2393,6 +3253,12 @@
             "value": "Copia un enlace magnet, un hash de información o un enlace a un archivo .torrent."
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте magnet-ссылку, хеш или ссылку на файл .torrent."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2413,6 +3279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se ha podido añadir el torrent"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось добавить торрент"
           }
         },
         "zh-Hans": {
@@ -2437,6 +3309,12 @@
             "value": "No se han podido trasladar los archivos a la papelera"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось переместить файлы в Корзину"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2457,6 +3335,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se ha podido abrir el torrent"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось открыть торрент"
           }
         },
         "zh-Hans": {
@@ -2481,6 +3365,12 @@
             "value": "Buscar sin rastreadores mediante DHT"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DHT, поиск без трекеров"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2501,6 +3391,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fecha de adición"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дата добавления"
           }
         },
         "zh-Hans": {
@@ -2525,6 +3421,12 @@
             "value": "Detalles"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сведения"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2545,6 +3447,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Listo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готово"
           }
         },
         "zh-Hans": {
@@ -2569,6 +3477,12 @@
             "value": "Descargar"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скачать"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2589,6 +3503,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Descarga completada"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузка завершена"
           }
         },
         "zh-Hans": {
@@ -2613,6 +3533,12 @@
             "value": "Descargar en orden"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Качать по порядку"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2633,6 +3559,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Descargar en orden"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Качать по порядку"
           }
         },
         "zh-Hans": {
@@ -2657,6 +3589,12 @@
             "value": "Velocidad de descarga"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скорость загрузки"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2677,6 +3615,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Descargado"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загружено"
           }
         },
         "zh-Hans": {
@@ -2701,6 +3645,12 @@
             "value": "Descargando"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загружаются"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2721,6 +3671,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Descargas"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузки"
           }
         },
         "zh-Hans": {
@@ -2745,6 +3701,12 @@
             "value": "La velocidad de descarga está limitada a %@."
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузка ограничена до %@."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2765,6 +3727,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Las descargas continuarán cuando vuelvas a tener conexión."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузки продолжатся, когда появится интернет."
           }
         },
         "zh-Hans": {
@@ -2789,6 +3757,12 @@
             "value": "Puedes descargar, pero menos pares pueden conectarse contigo. Configura la redirección de puertos en el router para mejorar la velocidad."
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузка работает, но к вам может подключиться меньше пиров. Чтобы ускорить её, пробросьте порт на роутере."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2809,6 +3783,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arrastra un torrent aquí"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перетащите торрент сюда"
           }
         },
         "zh-Hans": {
@@ -2833,6 +3813,12 @@
             "value": "Suelta para añadir"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отпустите, чтобы добавить"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2853,6 +3839,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cifrado"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Шифруется"
           }
         },
         "zh-Hans": {
@@ -2877,6 +3869,12 @@
             "value": "Se han verificado todas las piezas."
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Все части проверены."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2897,6 +3895,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Todo en orden"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Всё в порядке"
           }
         },
         "zh-Hans": {
@@ -2921,6 +3925,12 @@
             "value": "Rastreadores adicionales"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дополнительные трекеры"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2941,6 +3951,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Archivos"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файлы"
           }
         },
         "zh-Hans": {
@@ -2965,6 +3981,12 @@
             "value": "Si solo quitas el torrent de la lista, los archivos se conservarán en el disco."
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Если убрать торрент только из списка, файлы останутся на диске."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2985,6 +4007,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buscar más pares"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Найти ещё пиров"
           }
         },
         "zh-Hans": {
@@ -3009,6 +4037,12 @@
             "value": "Búsqueda de pares"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поиск пиров"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3029,6 +4063,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Finalizado"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завершён"
           }
         },
         "zh-Hans": {
@@ -3053,6 +4093,12 @@
             "value": "Carpeta"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Папка"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3073,6 +4119,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Libera espacio y vuelve a intentarlo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Освободите место и попробуйте снова."
           }
         },
         "zh-Hans": {
@@ -3097,6 +4149,12 @@
             "value": "General"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Основные"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3117,6 +4175,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Obteniendo la lista de archivos"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Получаем список файлов"
           }
         },
         "zh-Hans": {
@@ -3213,6 +4277,46 @@
             }
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Получаем список файлов от %#@n1@"
+          },
+          "substitutions": {
+            "n1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пиров"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пиров"
+                    }
+                  },
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пира"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пиров"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3233,6 +4337,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Límite de velocidad alcanzado"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скорость держит ваш лимит"
           }
         },
         "zh-Hans": {
@@ -3257,6 +4367,12 @@
             "value": "Ocultar el nombre del cliente a los pares"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скрывать название клиента от пиров"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3277,6 +4393,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Prioridad alta"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Высокий приоритет"
           }
         },
         "zh-Hans": {
@@ -3301,6 +4423,12 @@
             "value": "Prioridad alta"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Высокий приоритет"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3321,6 +4449,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "En curso"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Качается"
           }
         },
         "zh-Hans": {
@@ -3345,6 +4479,12 @@
             "value": "Conexiones entrantes bloqueadas"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Входящие соединения закрыты"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3365,6 +4505,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hay menos pares que pueden conectarse contigo porque las conexiones entrantes están bloqueadas."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Входящие соединения закрыты, поэтому к вам может подключиться меньше пиров."
           }
         },
         "zh-Hans": {
@@ -3389,6 +4535,12 @@
             "value": "Mantener el Mac activo durante las descargas"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не давать Mac уснуть во время загрузки"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3409,6 +4561,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Idioma"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Язык"
           }
         },
         "zh-Hans": {
@@ -3433,6 +4591,12 @@
             "value": "Última respuesta: %@"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Последний ответ: %@"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3453,6 +4617,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Te permite reproducir el archivo antes de que termine la descarga."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Можно смотреть или слушать, не дожидаясь конца загрузки."
           }
         },
         "zh-Hans": {
@@ -3477,6 +4647,12 @@
             "value": "Limitar"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ограничить"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3499,6 +4675,12 @@
             "value": "Limitar velocidad de descarga"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ограничить загрузку"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3519,6 +4701,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Limitar velocidad de subida"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ограничить отдачу"
           }
         },
         "zh-Hans": {
@@ -3615,6 +4803,46 @@
             }
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ограничено · %#@n1@"
+          },
+          "substitutions": {
+            "n1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пира"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пиров"
+                    }
+                  },
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пир"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пиров"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3635,6 +4863,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Límites"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лимиты"
           }
         },
         "zh-Hans": {
@@ -3659,6 +4893,12 @@
             "value": "Enlaces"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ссылки"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3679,6 +4919,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buscando pares"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ищем пиров"
           }
         },
         "zh-Hans": {
@@ -3703,6 +4949,12 @@
             "value": "Buscando pares…"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ищем пиров…"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3723,6 +4975,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enlace magnet"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magnet-ссылка"
           }
         },
         "zh-Hans": {
@@ -3747,6 +5005,12 @@
             "value": "Enlace magnet, hash o enlace a un archivo .torrent"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magnet-ссылка, хеш или ссылка на файл .torrent"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3767,6 +5031,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enlaces magnet"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magnet-ссылки"
           }
         },
         "zh-Hans": {
@@ -3791,6 +5061,12 @@
             "value": "Barra de menús"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Строка меню"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3811,6 +5087,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mover archivos…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Переместить файлы…"
           }
         },
         "zh-Hans": {
@@ -3835,6 +5117,12 @@
             "value": "Mover al final"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В конец"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3855,6 +5143,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mover al principio"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В начало"
           }
         },
         "zh-Hans": {
@@ -3879,6 +5173,12 @@
             "value": "Moviendo archivos"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перемещение файлов"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3899,6 +5199,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Moviendo archivos…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перемещение файлов…"
           }
         },
         "zh-Hans": {
@@ -3923,6 +5229,12 @@
             "value": "Nombre"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Имя"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3943,6 +5255,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Red"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сеть"
           }
         },
         "zh-Hans": {
@@ -3967,6 +5285,12 @@
             "value": "Ajustes de red…"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Настройки сети…"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3987,6 +5311,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sin límite"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Без ограничений"
           }
         },
         "zh-Hans": {
@@ -4011,6 +5341,12 @@
             "value": "Sin acceso a la carpeta"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет доступа к папке"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4031,6 +5367,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aún no hay archivos"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файлов пока нет"
           }
         },
         "zh-Hans": {
@@ -4055,6 +5397,12 @@
             "value": "Sin internet"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет интернета"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4075,6 +5423,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sin conexión a internet"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет подключения к интернету"
           }
         },
         "zh-Hans": {
@@ -4099,6 +5453,12 @@
             "value": "Sin pares"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пиров нет"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4119,6 +5479,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se encontró ningún enlace de torrent"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ссылка на торрент не найдена"
           }
         },
         "zh-Hans": {
@@ -4143,6 +5509,12 @@
             "value": "Sin rastreadores"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Трекеров нет"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4163,6 +5535,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No hay nadie conectado en este momento."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас никто не подключён."
           }
         },
         "zh-Hans": {
@@ -4187,6 +5565,12 @@
             "value": "Nadie comparte este torrent"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этот торрент никто не раздаёт"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4207,6 +5591,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No hay ninguna copia completa en línea"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ни у кого в сети нет торрента целиком"
           }
         },
         "zh-Hans": {
@@ -4303,6 +5693,12 @@
             }
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не ответил ни один трекер (всего %lld)."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4323,6 +5719,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Prioridad normal"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обычный приоритет"
           }
         },
         "zh-Hans": {
@@ -4347,6 +5749,12 @@
             "value": "Sin confirmar"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пока не подтверждено"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4367,6 +5775,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aún sin contactar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ещё не опрошен"
           }
         },
         "zh-Hans": {
@@ -4391,6 +5805,12 @@
             "value": "Espacio insuficiente en el disco"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не хватает места на диске"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4411,6 +5831,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No responde"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не отвечает"
           }
         },
         "zh-Hans": {
@@ -4435,6 +5861,12 @@
             "value": "Sin configurar"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не задано"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4455,6 +5887,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No hay torrents"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Здесь пусто"
           }
         },
         "zh-Hans": {
@@ -4479,6 +5917,12 @@
             "value": "No hay descargas activas"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ничего не загружается"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4499,6 +5943,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Avisar cuando termine una descarga"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сообщать о завершении загрузки"
           }
         },
         "zh-Hans": {
@@ -4523,6 +5973,12 @@
             "value": "No hay fuentes para buscar pares"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Негде искать пиров"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4543,6 +5999,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aceptar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ОК"
           }
         },
         "zh-Hans": {
@@ -4567,6 +6029,12 @@
             "value": "Desactivado"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выкл."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4587,6 +6055,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Activado"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вкл."
           }
         },
         "zh-Hans": {
@@ -4611,6 +6085,12 @@
             "value": "Una dirección por línea."
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "По одному адресу в строке."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4631,6 +6111,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Solo conexiones cifradas"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Только шифрованные соединения"
           }
         },
         "zh-Hans": {
@@ -4655,6 +6141,12 @@
             "value": "Abrir"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4675,6 +6167,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Abrir Potok"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть Potok"
           }
         },
         "zh-Hans": {
@@ -4699,6 +6197,12 @@
             "value": "Abrir torrent…"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть торрент…"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4719,6 +6223,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Abrir el puerto del router automáticamente"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открывать порт на роутере автоматически"
           }
         },
         "zh-Hans": {
@@ -4743,6 +6253,12 @@
             "value": "O copia un enlace magnet y pulsa ⌘V."
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Или скопируйте magnet-ссылку и нажмите ⌘V."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4763,6 +6279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Los demás pares pueden conectarse contigo. La conexión es óptima."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Другие пиры могут подключаться к вам, скорость максимальная."
           }
         },
         "zh-Hans": {
@@ -4787,6 +6309,12 @@
             "value": "Otra…"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Другая…"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4807,6 +6335,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Resumen"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обзор"
           }
         },
         "zh-Hans": {
@@ -4831,6 +6365,12 @@
             "value": "Parcial"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Частично"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4851,6 +6391,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pausar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приостановить"
           }
         },
         "zh-Hans": {
@@ -4875,6 +6421,12 @@
             "value": "Pausar todos"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приостановить все"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4895,6 +6447,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "En pausa"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На паузе"
           }
         },
         "zh-Hans": {
@@ -4919,6 +6477,12 @@
             "value": "Pares"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пиры"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4939,6 +6503,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ninguno de los pares conectados tiene la lista. Es posible que el enlace ya no funcione o sea falso."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пиры на связи, но списка нет ни у кого. Скорее всего, ссылка мёртвая или поддельная."
           }
         },
         "zh-Hans": {
@@ -4963,6 +6533,12 @@
             "value": "Potok busca pares mediante DHT e intercambio de pares."
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пиры ищутся через DHT и обмен адресами."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4983,6 +6559,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Los pares no responden"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пиры не отвечают"
           }
         },
         "zh-Hans": {
@@ -5007,6 +6589,12 @@
             "value": "Pares de la red local"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пиры в локальной сети"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5027,6 +6615,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Piezas"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Части"
           }
         },
         "zh-Hans": {
@@ -5051,6 +6645,12 @@
             "value": "Puerto"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Порт"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5073,6 +6673,12 @@
             "value": "Puerto redirigido"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Порт проброшен"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5093,6 +6699,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Puerto en uso"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Порт занят"
           }
         },
         "zh-Hans": {
@@ -5192,6 +6804,12 @@
             }
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Одновременно идёт не больше загрузок, чем разрешено в настройках (%lld). Эта начнётся, когда освободится место."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5212,6 +6830,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Privacidad"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Конфиденциальность"
           }
         },
         "zh-Hans": {
@@ -5236,6 +6860,12 @@
             "value": "Torrent privado"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закрытый торрент"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5256,6 +6886,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Problemas"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "С ошибками"
           }
         },
         "zh-Hans": {
@@ -5280,6 +6916,12 @@
             "value": "Progreso"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прогресс"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5300,6 +6942,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cola"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очередь"
           }
         },
         "zh-Hans": {
@@ -5324,6 +6972,12 @@
             "value": "Salir"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завершить"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5344,6 +6998,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aleatorio"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Случайный"
           }
         },
         "zh-Hans": {
@@ -5368,6 +7028,12 @@
             "value": "Ratio: %@"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Рейтинг: %@"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5388,6 +7054,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Accesible desde el exterior"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Доступен извне"
           }
         },
         "zh-Hans": {
@@ -5477,6 +7149,46 @@
                     "stringUnit": {
                       "state": "translated",
                       "value": "%arg pares"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Качаем от %#@n1@."
+          },
+          "substitutions": {
+            "n1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пиров"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пиров"
+                    }
+                  },
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пира"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg пиров"
                     }
                   }
                 }
@@ -5578,6 +7290,46 @@
             }
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить %#@n1@?"
+          },
+          "substitutions": {
+            "n1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg торрента"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg торрентов"
+                    }
+                  },
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg торрент"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg торрентов"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5598,6 +7350,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quitar límite"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Снять лимит"
           }
         },
         "zh-Hans": {
@@ -5622,6 +7380,12 @@
             "value": "Quitar y trasladar los archivos a la papelera"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить и переместить файлы в Корзину"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5642,6 +7406,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quitar de la lista"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Убрать из списка"
           }
         },
         "zh-Hans": {
@@ -5666,6 +7436,12 @@
             "value": "¿Quitar «%@»?"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить «%@»?"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5686,6 +7462,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quitar…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить…"
           }
         },
         "zh-Hans": {
@@ -5710,6 +7492,12 @@
             "value": "Reanudar"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Возобновить"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5730,6 +7518,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reanudar todos"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Возобновить все"
           }
         },
         "zh-Hans": {
@@ -5754,6 +7548,12 @@
             "value": "Guardar en"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранить в"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5774,6 +7574,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buscar torrents"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поиск торрентов"
           }
         },
         "zh-Hans": {
@@ -5798,6 +7604,12 @@
             "value": "Sección"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Раздел"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5818,6 +7630,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Semilla"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сид"
           }
         },
         "zh-Hans": {
@@ -5842,6 +7660,12 @@
             "value": "Compartiendo"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Раздаются"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5862,6 +7686,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Semillas"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сиды"
           }
         },
         "zh-Hans": {
@@ -5886,6 +7716,12 @@
             "value": "Seleccionar todo"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбрать все"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5906,6 +7742,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deseleccionar todo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Снять выбор"
           }
         },
         "zh-Hans": {
@@ -5930,6 +7772,12 @@
             "value": "Selecciona un torrent para ver los detalles."
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите торрент, чтобы увидеть сведения о нём."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5950,6 +7798,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mostrar detalles"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показать сведения"
           }
         },
         "zh-Hans": {
@@ -5974,6 +7828,12 @@
             "value": "Mostrar en el Finder"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показать в Finder"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5994,6 +7854,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mostrar en la barra de menús"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показывать в строке меню"
           }
         },
         "zh-Hans": {
@@ -6018,6 +7884,12 @@
             "value": "Mostrar la velocidad de descarga"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показывать скорость загрузки"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6038,6 +7910,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tamaño"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Размер"
           }
         },
         "zh-Hans": {
@@ -6062,6 +7940,12 @@
             "value": "Omitir"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не качать"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6082,6 +7966,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Modo lento"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тихий режим"
           }
         },
         "zh-Hans": {
@@ -6106,6 +7996,12 @@
             "value": "El modo lento sustituye los límites anteriores. Actívalo en la barra de herramientas cuando necesites ancho de banda para otras apps."
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тихий режим заменяет лимиты выше. Включайте его на панели инструментов, когда канал нужен для другого."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6126,6 +8022,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Modo lento para reservar ancho de banda para otras apps"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тихий режим: оставить канал для остального"
           }
         },
         "zh-Hans": {
@@ -6150,6 +8052,12 @@
             "value": "Ordenar por"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сортировать"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6170,6 +8078,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Velocidad"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скорость"
           }
         },
         "zh-Hans": {
@@ -6194,6 +8108,12 @@
             "value": "Límite de velocidad"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лимит скорости"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6214,6 +8134,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Iniciar ahora"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Начать сейчас"
           }
         },
         "zh-Hans": {
@@ -6238,6 +8164,12 @@
             "value": "Iniciar enseguida"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Начать сразу"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6258,6 +8190,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Iniciando…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запуск…"
           }
         },
         "zh-Hans": {
@@ -6282,6 +8220,12 @@
             "value": "Dejar de compartir al alcanzar una ratio"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Останавливать раздачу по рейтингу"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6302,6 +8246,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Por omisión del sistema"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Как в системе"
           }
         },
         "zh-Hans": {
@@ -6326,6 +8276,12 @@
             "value": "El archivo .torrent supera los 10 MB. Comprueba que has seleccionado el propio archivo .torrent."
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Размер файла .torrent превышает 10 МБ. Убедитесь, что вы выбрали сам торрент-файл."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6346,6 +8302,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Esta app abre los enlaces magnet del navegador. Para abrir archivos .torrent en Potok, selecciona uno en el Finder, pulsa ⌘I y elige Potok en «Abrir con»."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приложение, которое открывает ссылки из браузера. Чтобы файлы .torrent открывались в Potok, выделите такой файл в Finder, нажмите ⌘I и выберите Potok в разделе «Открывать в приложении»."
           }
         },
         "zh-Hans": {
@@ -6370,6 +8332,12 @@
             "value": "El disco está lleno"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Диск заполнен"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6390,6 +8358,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La descarga se reanudará automáticamente cuando vuelvas a tener conexión."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузка продолжится сама, когда появится интернет."
           }
         },
         "zh-Hans": {
@@ -6414,6 +8388,12 @@
             "value": "La descarga continuará cuando se terminen de mover los archivos."
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузка продолжится после перемещения."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6434,6 +8414,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La carpeta de descarga se ha movido o eliminado, o la unidad está desconectada."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Папка загрузки перемещена, удалена, или её диск не подключён."
           }
         },
         "zh-Hans": {
@@ -6458,6 +8444,12 @@
             "value": "No llega la lista de archivos"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Список файлов не приходит"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6478,6 +8470,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se encuentran los archivos"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файлы пропали"
           }
         },
         "zh-Hans": {
@@ -6502,6 +8500,12 @@
             "value": "El enlace no incluye rastreadores y DHT no responde. Puede que una VPN o un cortafuegos esté bloqueando el tráfico UDP."
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В ссылке нет трекеров, а DHT не отвечает. Возможно, VPN или файрвол блокирует UDP."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6522,6 +8526,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La lista aparecerá cuando la envíe un par."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Список появится, когда его пришлёт кто-нибудь из пиров."
           }
         },
         "zh-Hans": {
@@ -6546,6 +8556,12 @@
             "value": "El puerto está en uso"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Порт занят"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6566,6 +8582,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "El servidor no ha podido proporcionar el archivo .torrent. Comprueba el enlace e inténtalo de nuevo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось получить файл .torrent с сервера. Проверьте ссылку и попробуйте снова."
           }
         },
         "zh-Hans": {
@@ -6591,6 +8613,12 @@
             "value": "El motor de torrents no está en marcha."
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Торрент-движок не запущен."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6611,6 +8639,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "El torrent no tiene rastreadores y DHT está desactivado. Activa DHT o añade un rastreador."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У торрента нет трекеров, а DHT выключен. Включите DHT или добавьте трекер."
           }
         },
         "zh-Hans": {
@@ -6635,6 +8669,12 @@
             "value": "El torrent se ha detenido por un error"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Торрент остановлен из-за ошибки"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6655,6 +8695,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No parece un enlace de torrent"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это не похоже на ссылку на торрент"
           }
         },
         "zh-Hans": {
@@ -6679,6 +8725,12 @@
             "value": "Suele tardar menos de un minuto."
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обычно это занимает до минуты."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6699,6 +8751,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Torrent"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Торрент"
           }
         },
         "zh-Hans": {
@@ -6723,6 +8781,12 @@
             "value": "Torrents"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Торренты"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6743,6 +8807,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rastreadores"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Трекеры"
           }
         },
         "zh-Hans": {
@@ -6767,6 +8837,12 @@
             "value": "Ni los rastreadores ni DHT encuentran pares. Es probable que el torrent esté inactivo. Prueba con otro o inténtalo más tarde."
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ни трекеры, ни DHT не знают ни одного пира. Скорее всего, торрент мёртв: попробуйте другой или вернитесь позже."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6787,6 +8863,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Los rastreadores no responden"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Трекеры не отвечают"
           }
         },
         "zh-Hans": {
@@ -6811,6 +8893,12 @@
             "value": "Reintentar"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повторить"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6831,6 +8919,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Velocidad de subida"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скорость отдачи"
           }
         },
         "zh-Hans": {
@@ -6855,6 +8949,12 @@
             "value": "Subido"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отдано"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6875,6 +8975,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Usa un enlace HTTPS o abre un archivo .torrent en el Mac."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Используйте ссылку HTTPS или откройте файл .torrent на Mac."
           }
         },
         "zh-Hans": {
@@ -6899,6 +9005,12 @@
             "value": "Verificar archivos"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверить файлы"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6919,6 +9031,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "En espera"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ожидает"
           }
         },
         "zh-Hans": {
@@ -6943,6 +9061,12 @@
             "value": "Esperando turno"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ждём своей очереди"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6963,6 +9087,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "En cola"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В очереди"
           }
         },
         "zh-Hans": {
@@ -6987,6 +9117,12 @@
             "value": "Activo"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Работает"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -7007,6 +9143,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Activo · próxima consulta en %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Работает · опрос через %@"
           }
         },
         "zh-Hans": {
@@ -7031,6 +9173,12 @@
             "value": "Sí"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Да"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -7051,6 +9199,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Puedes empezar ahora y elegir los archivos más tarde en el panel de detalles."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Можно начать, не дожидаясь списка. Файлы выбираются и позже, на панели сведений."
           }
         },
         "zh-Hans": {
@@ -7075,6 +9229,12 @@
             "value": "Has pausado este torrent."
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вы поставили этот торрент на паузу."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -7095,6 +9255,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "kB/s"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "кБ/с"
           }
         },
         "zh-Hans": {
@@ -7119,6 +9285,12 @@
             "value": "macOS no ha permitido que Potok escriba en esta carpeta. Vuelve a elegirla para recuperar el acceso."
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS не дала Potok записать туда файлы. Выберите папку заново, чтобы вернуть доступ."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -7139,6 +9311,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dar prioridad al resto del tráfico con µTP"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "µTP, уступает канал другому трафику"
           }
         },
         "zh-Hans": {

@@ -22,6 +22,12 @@
             "value": "Archivo BitTorrent"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файл BitTorrent"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -51,6 +57,12 @@
             "value": "Enlace magnet de BitTorrent"
           }
         },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magnet-ссылка BitTorrent"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -78,6 +90,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Potok busca pares en tu red local y pide al router que abra un puerto para acelerar las descargas."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Potok находит пиров в вашей сети и просит роутер открыть порт, чтобы загрузки шли быстрее."
           }
         },
         "zh-Hans": {

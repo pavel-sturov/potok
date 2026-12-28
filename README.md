@@ -45,7 +45,7 @@ Potok uses SwiftUI and [libtorrent](https://www.libtorrent.org/). The engine is 
 
 1. [Download Potok.dmg](https://github.com/pavel-sturov/potok/releases/latest/download/Potok.dmg) from GitHub Releases.
 2. Open the disk image, drag **Potok** to **Applications**, and eject the image.
-3. Open Potok from Applications. Go to **Settings → General → Language** to choose English, Simplified Chinese, Spanish or German. By default, Potok follows macOS.
+3. Open Potok from Applications. Go to **Settings → General → Language** to choose English, Simplified Chinese, Spanish, German or Russian. By default, Potok follows macOS.
 
 > [!IMPORTANT]
 > This build is ad hoc signed and **not notarized by Apple**. macOS may block the first launch. Review [Apple’s guidance](https://support.apple.com/en-us/102445) and verify the source before deciding whether to open it. You can also build Potok locally.

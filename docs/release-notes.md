@@ -4,11 +4,9 @@ Open the disk image, drag Potok to Applications, then launch it from there. This
 
 ### In this release
 
-- Paste magnet links or open torrent files, select files, and start a transfer.
-- Check peers, trackers, piece availability, and possible reasons for a stalled download.
-- Set download and upload limits, manage the queue, and monitor transfers from the menu bar.
-- Switch between English, Simplified Chinese, Spanish, and German in Settings → General.
-- Recover saved progress when an external drive reconnects and verify paused torrents without starting transfers.
+- Russian is available again alongside English, Simplified Chinese, Spanish and German.
+- Choose Russian in **Settings → General → Language**, or leave **System Default** selected to follow macOS. Your existing language choice stays the same.
+- Russian translations cover the new settings, alerts and file import errors. Counts use Russian plural forms.
 
 ### Verify your download
 

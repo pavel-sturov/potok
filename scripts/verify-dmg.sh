@@ -17,7 +17,7 @@ if grep -q 'com.apple.security.get-task-allow' <<<"$entitlements"; then
 fi
 test "$(lipo -archs "$app/Contents/MacOS/Potok")" = arm64
 test -s "$app/Contents/Resources/ThirdPartyNotices.txt"
-for locale in en zh-Hans es de; do
+for locale in en zh-Hans es de ru; do
   for table in Localizable InfoPlist; do
     test -s "$app/Contents/Resources/$locale.lproj/$table.strings"
   done
