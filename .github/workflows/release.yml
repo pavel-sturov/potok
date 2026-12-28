@@ -3,6 +3,8 @@ name: Build and release Potok
 on:
   push:
     tags: ['v*.*.*']
+    # Push release/vX.Y.Z to rebuild an existing tag without moving it.
+    branches: ['release/v*.*.*']
 
 permissions:
   contents: read
@@ -14,14 +16,20 @@ jobs:
     permissions:
       contents: write
     steps:
+      - name: Resolve release tag
+        run: |
+          tag="${GITHUB_REF_NAME#release/}"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "RELEASE_TAG=$tag" >> "$GITHUB_ENV"
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
+          ref: refs/tags/${{ env.RELEASE_TAG }}
           persist-credentials: false
       - name: Check the toolchain
         run: |
           test "$(uname -m)" = arm64
           xcodebuild -version
-          test "v$(awk '/MARKETING_VERSION =/ {gsub(/;/, "", $3); print $3; exit}' Potok.xcodeproj/project.pbxproj)" = "$GITHUB_REF_NAME"
+          test "v$(awk '/MARKETING_VERSION =/ {gsub(/;/, "", $3); print $3; exit}' Potok.xcodeproj/project.pbxproj)" = "$RELEASE_TAG"
       - name: Build pinned dependencies
         run: scripts/build-deps.sh
       - name: Run unit and loopback transfer tests
@@ -32,12 +40,12 @@ jobs:
         run: |
           scripts/build.sh Release
           scripts/package-dmg.sh
-          scripts/verify-dmg.sh build/Potok.dmg "$GITHUB_REF_NAME"
+          scripts/verify-dmg.sh build/Potok.dmg "$RELEASE_TAG"
           (cd build && shasum -a 256 -c Potok.dmg.sha256)
       - name: Publish the DMG and checksum
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" build/Potok.dmg build/Potok.dmg.sha256 \
-            --verify-tag --title "Potok $GITHUB_REF_NAME for Mac" \
+          gh release create "$RELEASE_TAG" build/Potok.dmg build/Potok.dmg.sha256 \
+            --verify-tag --title "Potok $RELEASE_TAG for Mac" \
             --notes-file docs/release-notes.md
